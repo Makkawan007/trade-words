@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.makkawan007.twa",
+        "sha256_cert_fingerprints": ["07:88:2B:48:A6:47:86:6F:F1:B9:5A:C8:EF:3E:4D:C7:2E:BF:D1:80:12:22:7B:A3:7F:61:88:DA:EA:DE:CC:A0"]
+      }
+    }]
