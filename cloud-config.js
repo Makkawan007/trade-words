@@ -6,4 +6,4 @@
 //   apiKey: "AIza....................",
 //   projectId: "ชื่อโปรเจกต์-ของคุณ"
 // };
-window.TW_CLOUD = null;
+window.TW_CLOUD = { apiKey: "AIzaSyAC9lyYkStjccDd6X10RefS7dPfl7WRY8A", projectId: "trade-words" };
