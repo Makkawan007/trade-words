@@ -1,0 +1,36 @@
+{
+  "name": "ศัพท์ช่างอุตสาหกรรม",
+  "short_name": "ศัพท์ช่าง",
+  "description": "เรียนคำศัพท์ช่าง 102 คำ มีเสียงอ่าน เกม และคะแนนสะสม",
+  "lang": "th",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F1F3F5",
+  "theme_color": "#16202A",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/",
+  "categories": [
+    "education"
+  ]
+}

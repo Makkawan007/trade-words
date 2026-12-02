@@ -1,0 +1,1455 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ศัพท์ช่างอุตสาหกรรม</title>
+<meta name="description" content="แอปเรียนคำศัพท์ช่างอุตสาหกรรม 102 คำ มีเสียงอ่าน เกม และคะแนนสะสม">
+<meta name="theme-color" content="#F1F3F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10161C" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ศัพท์ช่าง">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script src="cloud-config.js"></script>
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<style>
+/* Layout concept: phone-app shell. Three sections on a bottom bar (learn, games, me). Trade colours mark each category like cable markers. */
+:root{
+  --bg:#F1F3F5; --surface:#FFFFFF; --ink:#14202B; --muted:#5C6975; --line:#DCE1E6; --soft:#EAEEF1;
+  --accent:#FFC20E; --accent-edge:#E0A800; --accent-ink:#14202B; --bar:#E0A800;
+  --good:#17714A; --good-bg:#DDF3E6; --bad:#B42318; --bad-bg:#FCE4E1;
+  --sh:0 1px 2px rgba(20,32,43,.06),0 6px 18px rgba(20,32,43,.07);
+  --on-c:#FFFFFF;
+  --c-mech:#2F6DA8; --c-auto:#B8460F; --c-elec:#8F6A00; --c-civil:#7A5C3E; --c-ecs:#0B7A6B; --c-ind:#6A4BB0;
+  --r:16px; --r-sm:12px;
+  --f-display:"Barlow Condensed","IBM Plex Sans Thai","Noto Sans Thai",sans-serif;
+  --f-body:"IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10161C; --surface:#19222A; --ink:#E9EEF2; --muted:#9BA8B4; --line:#2B3843; --soft:#222C35;
+    --bar:#FFC20E; --good:#5CD08F; --good-bg:#16342A; --bad:#FF9082; --bad-bg:#3B1F1C;
+    --sh:0 1px 2px rgba(0,0,0,.4); --on-c:#10161B;
+    --c-mech:#7FB2E5; --c-auto:#F0955E; --c-elec:#E8B84A; --c-civil:#C9A27A; --c-ecs:#5FC9B8; --c-ind:#B7A0F0;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10161C; --surface:#19222A; --ink:#E9EEF2; --muted:#9BA8B4; --line:#2B3843; --soft:#222C35;
+  --bar:#FFC20E; --good:#5CD08F; --good-bg:#16342A; --bad:#FF9082; --bad-bg:#3B1F1C;
+  --sh:0 1px 2px rgba(0,0,0,.4); --on-c:#10161B;
+  --c-mech:#7FB2E5; --c-auto:#F0955E; --c-elec:#E8B84A; --c-civil:#C9A27A; --c-ecs:#5FC9B8; --c-ind:#B7A0F0;
+  color-scheme:dark;
+}
+[data-cat="mech"]{--c:var(--c-mech)} [data-cat="auto"]{--c:var(--c-auto)} [data-cat="elec"]{--c:var(--c-elec)}
+[data-cat="civil"]{--c:var(--c-civil)} [data-cat="ecs"]{--c:var(--c-ecs)} [data-cat="ind"]{--c:var(--c-ind)}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.5; margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+  -webkit-tap-highlight-color:transparent;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:40}
+button,input{font:inherit;color:inherit}
+button{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding-block:14px 120px;display:grid;gap:16px;align-content:start}
+.wrap>*{min-width:0}
+
+/* app bar */
+.appbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{flex:none;width:42px;height:42px;border-radius:12px;background:#16202A;color:#FFC20E;display:grid;place-items:center;border:1px solid var(--line)}
+.brand b{display:block;font-weight:700;font-size:1.1rem;line-height:1.2}
+.brand small{display:block;color:var(--muted);font-size:.85rem;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;box-shadow:var(--sh);font-weight:600;flex:none}
+.pill svg{color:var(--accent-edge)}
+.pill b{font-family:var(--f-mono);font-weight:600}
+.h2{margin:4px 0 0;font-size:1.55rem;font-weight:700;line-height:1.25;text-wrap:balance}
+.intro{margin:-8px 0 0;color:var(--muted)}
+.label{font-size:.85rem;color:var(--muted);font-weight:600;margin-bottom:-6px}
+
+/* buttons, inputs */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-sm);font-weight:600;cursor:pointer}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent-edge)}
+.btn.primary:hover{filter:brightness(.96)}
+.btn.big{width:100%;min-height:54px;font-size:1.05rem}
+.btn.sm{min-height:40px;padding:0 14px;font-size:.92rem}
+.btn.known{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 8px}
+.link:hover{color:var(--ink)}
+.iconbtn{flex:none;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-sm);cursor:pointer}
+.iconbtn:hover{background:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+input{width:100%;min-height:52px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r-sm);padding:0 14px}
+input::placeholder{color:var(--muted);opacity:.8}
+.field{display:grid;gap:6px}
+.field label{font-weight:600;font-size:.95rem}
+.err{margin:0;color:var(--bad);font-size:.92rem}
+.err.ok{color:var(--good)}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px;display:grid;gap:14px;min-width:0}
+
+/* login */
+.login{display:grid;gap:18px;justify-items:center;text-align:center;padding-top:6vh}
+.login .logo{width:72px;height:72px;border-radius:20px}
+.login h1{margin:0;font-size:1.9rem;line-height:1.2;font-weight:700;text-wrap:balance}
+.login p{margin:0;color:var(--muted)}
+.login form{width:100%;display:grid;gap:14px;text-align:left}
+.accts{width:100%;display:grid;gap:8px;text-align:left}
+.accts .label{margin:0}
+.acct{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 14px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-sm);cursor:pointer;font-weight:600}
+.acct span{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.note{color:var(--muted);font-size:.85rem;margin:0}
+
+/* learn home */
+.summary{display:grid;gap:10px}
+.summary .big{font-family:var(--f-display);font-size:2.6rem;font-weight:700;line-height:1}
+.summary .big small{font-size:1.2rem;color:var(--muted);font-weight:600}
+.bar{display:block;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c,var(--bar));border-radius:99px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px}
+.catcard{display:grid;gap:8px;align-content:start;text-align:left;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);cursor:pointer;min-width:0}
+.catcard:hover{background:var(--soft)}
+.catcard.wide{grid-column:1/-1;grid-template-columns:auto 1fr;align-items:center;column-gap:14px}
+.catcard b{font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.catcard .meta{font-size:.85rem;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;justify-self:start;background:var(--c);color:var(--on-c);font-family:var(--f-mono);font-weight:600;font-size:.8rem;padding:3px 10px 3px 8px;border-radius:5px;letter-spacing:.04em}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--surface);margin-right:7px}
+.tag.plain{background:var(--ink);color:var(--bg)}
+
+/* sub bar (study) */
+.subbar{display:flex;align-items:center;gap:12px}
+.subbar .st{min-width:0;flex:1}
+.subbar b{display:block;font-weight:700;line-height:1.25}
+.subbar small{display:block;color:var(--muted);font-size:.85rem}
+
+/* study card */
+.card-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.catname{font-weight:600;font-size:.95rem}
+.count{margin-left:auto;font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.en{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(2.9rem,11vw,4.6rem);line-height:1;overflow-wrap:anywhere;text-wrap:balance}
+.rd{margin:0;color:var(--muted)}
+.meaning{border-top:1px dashed var(--line);padding-top:14px}
+.th{font-size:clamp(1.6rem,6vw,2.1rem);font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.reveal{width:100%;min-height:64px;border:2px dashed var(--line);background:none;border-radius:var(--r-sm);cursor:pointer;color:var(--muted);font-weight:500}
+.reveal:hover{border-color:var(--ink);color:var(--ink)}
+.ex{background:var(--soft);border-radius:var(--r-sm);padding:12px 14px;display:grid;gap:4px}
+.ex p{margin:0}
+.ex .exth{color:var(--muted);font-size:.95rem}
+.ex .btn{justify-self:start;margin-top:6px}
+.cardnav{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px}
+.switch{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.95rem;cursor:pointer}
+.switch input{width:20px;height:20px;min-height:0;accent-color:var(--ink);padding:0}
+.listhead{margin:2px 0 -6px;font-size:.88rem;color:var(--muted);font-weight:600}
+.wordlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}
+.wl{width:100%;display:grid;grid-template-columns:3.7rem minmax(0,1fr) auto;align-items:center;gap:8px;min-height:56px;padding:6px 12px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);cursor:pointer}
+.wl:hover{background:var(--soft)}
+.wl.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.wl .wc{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);display:flex;align-items:center;gap:5px}
+.wl .wc::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c);flex:none}
+.wl .we{display:block;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.wl .wt{display:block;color:var(--muted);font-size:.88rem;line-height:1.3;overflow-wrap:anywhere}
+.wl svg{color:var(--good)}
+
+/* games home */
+.scroller{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.scroller::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border:1px solid var(--line);background:var(--surface);border-radius:999px;cursor:pointer;font-size:.95rem;white-space:nowrap}
+.chip i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+.chip[aria-pressed="true"] i{outline:2px solid var(--bg)}
+.gamecard{display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;text-align:left;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);cursor:pointer}
+.gamecard:hover{background:var(--soft)}
+.gamecard .gi{width:58px;height:58px;border-radius:16px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
+.gamecard b{display:block;font-size:1.15rem;line-height:1.3}
+.gamecard .gd{display:block;color:var(--muted);font-size:.92rem;line-height:1.35}
+.gamecard .gb{display:block;margin-top:4px;font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.gamecard>svg{color:var(--muted)}
+.settings{display:grid;gap:12px}
+.setrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.setrow>span{font-weight:600;font-size:.95rem}
+.seg{display:inline-flex;background:var(--soft);border-radius:999px;padding:3px;gap:2px}
+.seg button{min-height:38px;padding:0 14px;border:0;background:none;border-radius:999px;cursor:pointer;font-size:.92rem;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:var(--sh)}
+
+/* play bar */
+.playbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);padding-block:6px 4px;display:grid;gap:10px}
+.playrow{display:flex;align-items:center;gap:12px}
+.playrow .pt{flex:1;min-width:0}
+.playrow .pt b{display:block;font-weight:700;line-height:1.25}
+.playrow .pt small{display:block;color:var(--muted);font-size:.85rem}
+.tpill{flex:none;min-width:84px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-family:var(--f-mono);font-weight:600}
+.tpill.off{font-family:var(--f-body);font-weight:500;color:var(--muted);font-size:.85rem}
+.tpill.low{color:var(--bad);border-color:var(--bad)}
+.tbar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:var(--bar);border-radius:99px}
+.tbar i.low{background:var(--bad)}
+.status{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.95rem}
+.status b{font-family:var(--f-mono);font-weight:600}
+
+/* match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.col{display:grid;gap:10px;align-content:start;min-width:0}
+.mbtn{width:100%;min-height:62px;padding:10px 12px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);cursor:pointer;overflow-wrap:anywhere;line-height:1.3;box-shadow:var(--sh)}
+.mbtn.en{font-family:var(--f-display);font-size:1.4rem;font-weight:600}
+.mbtn.th{font-size:1rem;font-weight:500}
+.mbtn:hover:not(:disabled){background:var(--soft)}
+.mbtn.sel{border:2px solid var(--ink);padding:9px 11px}
+.mbtn.done{background:var(--good-bg);border-color:var(--good);color:var(--good);cursor:default;box-shadow:none}
+.mbtn.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+
+/* quiz */
+.prompt{display:grid;gap:8px}
+.prompt .lbl{color:var(--muted);font-size:.95rem}
+.prompt .big{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(2.6rem,10vw,3.8rem);line-height:1.05;overflow-wrap:anywhere}
+.prompt .bigth{margin:0;font-weight:600;font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.3;overflow-wrap:anywhere}
+.opts{display:grid;gap:10px}
+.opt{width:100%;display:grid;grid-template-columns:2.1rem minmax(0,1fr);align-items:center;gap:12px;min-height:58px;padding:8px 12px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);cursor:pointer;line-height:1.35}
+.opt:hover:not(.locked){background:var(--soft)}
+.opt .lt{display:grid;place-items:center;width:2.1rem;height:2.1rem;border:1px solid var(--line);border-radius:8px;font-weight:600;background:var(--bg)}
+.opt .ot{overflow-wrap:anywhere}
+.opt.enopt .ot{font-family:var(--f-display);font-size:1.4rem;font-weight:600}
+.opt.locked{cursor:default}
+.opt.right{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.opt.dim{opacity:.55}
+.fb{border-radius:var(--r-sm);padding:14px;display:grid;gap:6px;border:1px solid}
+.fb.ok{background:var(--good-bg);border-color:var(--good)}
+.fb.no{background:var(--bad-bg);border-color:var(--bad)}
+.fb strong{font-size:1.05rem}
+.fb.ok strong{color:var(--good)} .fb.no strong{color:var(--bad)}
+.fb p{margin:0}
+.fb .fbw{font-size:1.1rem;font-weight:600}
+.fb .fen{font-family:var(--f-display);font-size:1.5rem;font-weight:700}
+.fb .fbx{color:var(--muted);font-size:.95rem}
+.fb .row{margin-top:6px}
+
+/* results */
+.sum{text-align:center;justify-items:center}
+.stars{display:flex;gap:6px;color:var(--accent-edge)}
+.pts{font-family:var(--f-display);font-weight:700;font-size:4.2rem;line-height:1}
+.pts small{font-size:1.5rem;color:var(--muted);font-weight:600}
+.break{width:100%;max-width:340px;display:grid;gap:4px;font-size:.95rem;text-align:left}
+.break div{display:flex;justify-content:space-between;gap:12px}
+.break b{font-family:var(--f-mono);font-weight:600}
+.best{color:var(--muted);font-size:.92rem;margin:0}
+.missed{width:100%;text-align:left;display:grid;gap:6px}
+.missed h3{margin:0;font-size:.92rem;color:var(--muted);font-weight:600}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--soft);border-radius:var(--r-sm);padding:6px 6px 6px 12px}
+.mrow b{font-family:var(--f-display);font-size:1.25rem}
+.mrow span{color:var(--muted);font-size:.92rem;display:block}
+.actions{display:grid;gap:10px;width:100%}
+
+/* profile */
+.me{display:flex;align-items:center;gap:14px}
+.avatar{flex:none;width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:var(--f-display);font-size:2rem;font-weight:700}
+.me b{display:block;font-size:1.2rem;line-height:1.25;overflow-wrap:anywhere}
+.me small{display:block;color:var(--muted);overflow-wrap:anywhere}
+.lvl{display:grid;gap:8px}
+.lvl .ln{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.lvl .ln b{font-size:1.2rem}
+.lvl .ln span{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:14px}
+.stat b{display:block;font-family:var(--f-display);font-size:2.2rem;font-weight:700;line-height:1.05}
+.stat span{color:var(--muted);font-size:.88rem}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.prow .pn{font-weight:600;font-size:.95rem;overflow-wrap:anywhere}
+.prow .pc{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.prow .bar{grid-column:1/-1}
+.rank{display:grid;gap:6px}
+.rk{display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 12px;border-radius:var(--r-sm);background:var(--soft)}
+.rk.me2{background:var(--accent);color:var(--accent-ink)}
+.rk .n{font-family:var(--f-mono);font-weight:600}
+.rk .p{font-family:var(--f-mono);font-weight:600}
+.sect{margin:6px 0 -6px;font-size:1.05rem;font-weight:700}
+
+
+/* teacher */
+select{width:100%;min-height:52px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r-sm);padding:0 12px}
+input[type="search"]{-webkit-appearance:none;appearance:none}
+.slist{display:grid;gap:10px}
+.srow{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:14px;display:grid;gap:8px;min-width:0}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.shead>div{min-width:0}
+.shead b{display:block;line-height:1.3;overflow-wrap:anywhere}
+.shead small{display:block;color:var(--muted);font-size:.85rem;overflow-wrap:anywhere}
+.spts{flex:none;font-family:var(--f-display);font-weight:700;font-size:1.9rem;line-height:1}
+.chipset{display:flex;flex-wrap:wrap;gap:6px}
+.mini{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:.74rem;padding:3px 8px;border-radius:6px;background:var(--soft)}
+.mini i{width:8px;height:8px;border-radius:2px;background:var(--c)}
+.smeta{color:var(--muted);font-size:.85rem}
+.wrow{display:grid;grid-template-columns:3.7rem minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 10px 8px 12px}
+.wrow .wc{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);display:flex;align-items:center;gap:5px}
+.wrow .wc::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c);flex:none}
+.wrow b{display:block;line-height:1.25;overflow-wrap:anywhere}
+.wrow small{display:block;color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding:6px max(16px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.navin{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.nb{display:grid;justify-items:center;align-content:center;gap:3px;min-height:58px;padding:4px;border:0;background:none;border-radius:14px;color:var(--muted);font-size:.78rem;font-weight:600;cursor:pointer}
+.nb .ic{width:56px;height:30px;border-radius:99px;display:grid;place-items:center}
+.nb[aria-current="page"]{color:var(--ink)}
+.nb[aria-current="page"] .ic{background:var(--accent);color:var(--accent-ink)}
+
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.92rem;font-weight:600;max-width:calc(100% - 32px);z-index:50;box-shadow:var(--sh)}
+@media (max-width:420px){
+  .mbtn.en{font-size:1.25rem}
+  .card{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="root"></div>
+<nav class="nav" id="nav" hidden aria-label="เมนูหลัก"></nav>
+<div id="toast" role="status" hidden></div>
+<script>
+const CATS = [
+  { id: "mech",  name: "ช่างกลโรงงาน",       code: "MCH" },
+  { id: "auto",  name: "ช่างยนต์",            code: "AUT" },
+  { id: "elec",  name: "ช่างไฟฟ้า",           code: "ELE" },
+  { id: "civil", name: "ช่างก่อสร้าง",         code: "CVL" },
+  { id: "ecs",   name: "ช่างอิเล็กทรอนิกส์",   code: "ECS" },
+  { id: "ind",   name: "ช่างอุตสาหกรรม",      code: "IND" }
+];
+
+// [English, Thai meaning, Thai reading, English example, Thai example, optional spoken override]
+const RAW = {
+  mech: [
+    ["Lathe", "เครื่องกลึง", "เลธ", "Fix the workpiece in the lathe before you start.", "ยึดชิ้นงานเข้ากับเครื่องกลึงก่อนเริ่มงาน"],
+    ["Milling machine", "เครื่องกัด", "มิล-ลิ่ง มะ-ชีน", "The milling machine cuts a slot in the steel block.", "เครื่องกัดกัดร่องบนบล็อกเหล็ก"],
+    ["Drill bit", "ดอกสว่าน", "ดริล บิท", "Change the drill bit to a smaller size.", "เปลี่ยนดอกสว่านเป็นขนาดที่เล็กลง"],
+    ["Bearing", "ตลับลูกปืน", "แบ-ริ่ง", "This bearing is worn out and needs replacing.", "ตลับลูกปืนตัวนี้สึกหรอและต้องเปลี่ยน"],
+    ["Gear", "เฟือง", "เกียร์", "The small gear drives the large gear.", "เฟืองตัวเล็กขับเฟืองตัวใหญ่"],
+    ["Shaft", "เพลา", "ชาฟท์", "The motor turns the shaft at high speed.", "มอเตอร์หมุนเพลาด้วยความเร็วสูง"],
+    ["Bolt", "สลักเกลียว", "โบลท์", "Tighten the bolt with a wrench.", "ขันสลักเกลียวด้วยประแจ"],
+    ["Nut", "น็อต", "นัท", "Screw the nut onto the bolt.", "หมุนน็อตเข้ากับสลักเกลียว"],
+    ["Washer", "แหวนรอง", "วอช-เชอร์", "Put a washer under the nut.", "ใส่แหวนรองไว้ใต้น็อต"],
+    ["Vernier caliper", "เวอร์เนียคาลิเปอร์", "เวอร์-เนีย แค-ลิ-เปอร์", "Measure the shaft diameter with a vernier caliper.", "วัดเส้นผ่านศูนย์กลางเพลาด้วยเวอร์เนียคาลิเปอร์"],
+    ["Micrometer", "ไมโครมิเตอร์", "ไม-ครอม-มิ-เตอร์", "A micrometer measures to 0.01 millimetre.", "ไมโครมิเตอร์วัดได้ละเอียดถึง 0.01 มิลลิเมตร"],
+    ["Tolerance", "พิกัดความเผื่อ", "ทอล-เลอ-เร็นซ์", "The tolerance of this part is plus or minus 0.05 mm.", "พิกัดความเผื่อของชิ้นส่วนนี้คือ ±0.05 มม."],
+    ["Welding", "การเชื่อมโลหะ", "เวล-ดิ้ง", "Wear a mask during welding.", "สวมหน้ากากขณะเชื่อมโลหะ"],
+    ["Grinder", "เครื่องเจียร", "กราย-เดอร์", "Use the grinder to smooth the edge.", "ใช้เครื่องเจียรลบคมขอบชิ้นงาน"],
+    ["Chuck", "หัวจับชิ้นงาน", "ชัค", "Tighten the chuck so the part does not slip.", "ขันหัวจับให้แน่นเพื่อไม่ให้ชิ้นงานหลุด"],
+    ["Coolant", "น้ำหล่อเย็น", "คูล-เลินท์", "Add coolant to reduce heat while cutting.", "เติมน้ำหล่อเย็นเพื่อลดความร้อนขณะตัด"],
+    ["Vise", "ปากกาจับงาน", "ไวซ์", "Clamp the metal plate in the vise.", "หนีบแผ่นโลหะไว้ในปากกาจับงาน"]
+  ],
+  auto: [
+    ["Engine", "เครื่องยนต์", "เอน-จิน", "The engine will not start this morning.", "เครื่องยนต์สตาร์ทไม่ติดเช้านี้"],
+    ["Piston", "ลูกสูบ", "พิส-ตัน", "The piston moves up and down inside the cylinder.", "ลูกสูบเคลื่อนขึ้นลงในกระบอกสูบ"],
+    ["Spark plug", "หัวเทียน", "สปาร์ค พลัก", "Replace the spark plug if the engine misfires.", "เปลี่ยนหัวเทียนถ้าเครื่องยนต์สะดุด"],
+    ["Clutch", "คลัตช์", "คลัทช์", "Press the clutch before you change gear.", "เหยียบคลัตช์ก่อนเปลี่ยนเกียร์"],
+    ["Brake pad", "ผ้าเบรก", "เบรค แพด", "The brake pads are too thin.", "ผ้าเบรกบางเกินไป"],
+    ["Transmission", "ระบบเกียร์", "แทรนส์-มิช-ชัน", "The transmission makes a noise in third gear.", "ระบบเกียร์มีเสียงดังตอนเข้าเกียร์สาม"],
+    ["Radiator", "หม้อน้ำรถยนต์", "เรย์-ดิ-เอ-เตอร์", "The radiator is leaking coolant.", "หม้อน้ำรั่วน้ำหล่อเย็น"],
+    ["Suspension", "ระบบช่วงล่าง", "ซัส-เพน-ชัน", "A worn suspension makes the ride bumpy.", "ช่วงล่างที่สึกหรอทำให้นั่งสะเทือน"],
+    ["Shock absorber", "โช้คอัพ", "ช็อค แอบ-ซอร์-เบอร์", "We replaced the front shock absorbers.", "เราเปลี่ยนโช้คอัพหน้า"],
+    ["Axle", "เพลาล้อ", "แอค-เซิล", "The axle connects the two wheels.", "เพลาล้อเชื่อมล้อทั้งสองข้าง"],
+    ["Exhaust pipe", "ท่อไอเสีย", "อิก-ซอสท์ ไพพ์", "Black smoke comes out of the exhaust pipe.", "ควันดำออกมาจากท่อไอเสีย"],
+    ["Carburetor", "คาร์บูเรเตอร์", "คาร์-บู-เร-เตอร์", "The carburetor mixes air and fuel.", "คาร์บูเรเตอร์ผสมอากาศกับเชื้อเพลิง"],
+    ["Fuel injector", "หัวฉีดเชื้อเพลิง", "ฟิว-เอิล อิน-เจค-เตอร์", "A dirty fuel injector wastes petrol.", "หัวฉีดที่สกปรกทำให้เปลืองน้ำมัน"],
+    ["Alternator", "ไดชาร์จ", "ออล-เทอร์-เน-เตอร์", "The alternator charges the battery while driving.", "ไดชาร์จประจุแบตเตอรี่ขณะขับรถ"],
+    ["Battery", "แบตเตอรี่", "แบท-เทอ-รี่", "The battery is dead.", "แบตเตอรี่หมด"],
+    ["Timing belt", "สายพานไทมิ่ง", "ไท-มิ่ง เบลท์", "Change the timing belt every 100,000 kilometres.", "เปลี่ยนสายพานไทมิ่งทุก 100,000 กิโลเมตร"],
+    ["Gasket", "ประเก็น", "แกส-เก็ท", "A blown head gasket lets coolant mix with oil.", "ประเก็นฝาสูบเสียทำให้น้ำหล่อเย็นปนกับน้ำมันเครื่อง"]
+  ],
+  elec: [
+    ["Circuit breaker", "เซอร์กิตเบรกเกอร์", "เซอร์-คิท เบรก-เกอร์", "The circuit breaker tripped because of overload.", "เบรกเกอร์ตัดเพราะโหลดเกิน"],
+    ["Fuse", "ฟิวส์", "ฟิวส์", "Replace the blown fuse with the same rating.", "เปลี่ยนฟิวส์ที่ขาดด้วยตัวที่มีพิกัดเท่ากัน"],
+    ["Voltage", "แรงดันไฟฟ้า", "โวล-เทจ", "The voltage in Thailand is 220 volts.", "แรงดันไฟฟ้าในประเทศไทยคือ 220 โวลต์"],
+    ["Current", "กระแสไฟฟ้า", "เคอร์-เรินท์", "Current flows through the copper wire.", "กระแสไฟฟ้าไหลผ่านสายทองแดง"],
+    ["Resistance", "ความต้านทาน", "รี-ซิส-เทินซ์", "Resistance is measured in ohms.", "ความต้านทานวัดเป็นโอห์ม"],
+    ["Wire", "สายไฟ", "ไวร์", "Strip the wire before connecting it.", "ปอกสายไฟก่อนต่อ"],
+    ["Cable", "สายเคเบิล", "เค-เบิล", "The cable runs under the floor.", "สายเคเบิลเดินอยู่ใต้พื้น"],
+    ["Switch", "สวิตช์", "สวิทช์", "Turn off the switch before repair.", "ปิดสวิตช์ก่อนซ่อม"],
+    ["Socket", "เต้ารับ", "ซอค-เก็ท", "This socket has three holes.", "เต้ารับนี้มีสามรู"],
+    ["Plug", "เต้าเสียบ", "พลัก", "Pull the plug out of the wall.", "ดึงเต้าเสียบออกจากผนัง"],
+    ["Transformer", "หม้อแปลงไฟฟ้า", "แทรนส์-ฟอร์-เมอร์", "A transformer lowers the voltage.", "หม้อแปลงไฟฟ้าลดแรงดันไฟฟ้า"],
+    ["Motor", "มอเตอร์", "โม-เตอร์", "The motor runs on three-phase power.", "มอเตอร์ใช้ไฟสามเฟส"],
+    ["Generator", "เครื่องกำเนิดไฟฟ้า", "เจน-เนอ-เร-เตอร์", "Start the generator during a power cut.", "สตาร์ทเครื่องกำเนิดไฟฟ้าเมื่อไฟดับ"],
+    ["Grounding", "การต่อลงดิน", "กราว-ดิ้ง", "Proper grounding prevents electric shock.", "การต่อลงดินที่ถูกต้องป้องกันไฟดูด"],
+    ["Multimeter", "มัลติมิเตอร์", "มัล-ติ-มี-เตอร์", "Check the voltage with a multimeter.", "ตรวจแรงดันไฟฟ้าด้วยมัลติมิเตอร์"],
+    ["Conduit", "ท่อร้อยสายไฟ", "คอน-ดิท", "Run the wires through a conduit.", "ร้อยสายไฟผ่านท่อร้อยสาย"],
+    ["Insulation", "ฉนวนไฟฟ้า", "อิน-ซู-เล-ชัน", "The insulation is cracked and unsafe.", "ฉนวนแตกและไม่ปลอดภัย"]
+  ],
+  civil: [
+    ["Cement", "ปูนซีเมนต์", "ซิ-เมนท์", "Mix cement with sand and water.", "ผสมปูนซีเมนต์กับทรายและน้ำ"],
+    ["Concrete", "คอนกรีต", "คอน-กรีท", "The concrete needs seven days to cure.", "คอนกรีตต้องบ่มเจ็ดวัน"],
+    ["Rebar", "เหล็กเส้นเสริม", "รี-บาร์", "Tie the rebar into a grid.", "ผูกเหล็กเส้นเสริมเป็นตาราง"],
+    ["Brick", "อิฐ", "บริค", "The workers lay brick on the wall.", "คนงานก่ออิฐที่ผนัง"],
+    ["Scaffolding", "นั่งร้าน", "สแคฟ-โฟล-ดิ้ง", "Check the scaffolding before climbing.", "ตรวจนั่งร้านก่อนปีน"],
+    ["Foundation", "ฐานราก", "ฟาวน์-เด-ชัน", "The foundation supports the whole building.", "ฐานรากรองรับทั้งอาคาร"],
+    ["Beam", "คาน", "บีม", "The beam carries the weight of the floor.", "คานรับน้ำหนักของพื้น"],
+    ["Column", "เสา", "คอ-ลัม", "Each column stands on its own footing.", "เสาแต่ละต้นตั้งอยู่บนฐานของตัวเอง"],
+    ["Trowel", "เกรียง", "ทราว-เอิล", "Smooth the surface with a trowel.", "ปาดผิวให้เรียบด้วยเกรียง"],
+    ["Spirit level", "ระดับน้ำ", "สเปอ-ริท เลฟ-เวิล", "Use a spirit level to check the wall.", "ใช้ระดับน้ำตรวจผนัง"],
+    ["Excavator", "รถขุด", "เอก-สกะ-เว-เตอร์", "The excavator digs the trench.", "รถขุดขุดร่อง"],
+    ["Mortar", "ปูนก่อ", "มอร์-เตอร์", "Spread mortar between the bricks.", "ปาดปูนก่อระหว่างอิฐ"],
+    ["Plaster", "ปูนฉาบ", "พลาส-เตอร์", "Apply plaster to the wall.", "ฉาบปูนที่ผนัง"],
+    ["Blueprint", "แบบแปลน", "บลู-พริ้นท์", "Read the blueprint before you build.", "อ่านแบบแปลนก่อนก่อสร้าง"],
+    ["Formwork", "แบบหล่อคอนกรีต", "ฟอร์ม-เวิร์ค", "Remove the formwork after the concrete sets.", "ถอดแบบหล่อหลังคอนกรีตแข็งตัว"],
+    ["Reinforced concrete", "คอนกรีตเสริมเหล็ก", "รีน-ฟอร์สท์ คอน-กรีท", "Most bridges use reinforced concrete.", "สะพานส่วนใหญ่ใช้คอนกรีตเสริมเหล็ก"],
+    ["Hard hat", "หมวกนิรภัย", "ฮาร์ด แฮท", "Everyone on site must wear a hard hat.", "ทุกคนในไซต์งานต้องสวมหมวกนิรภัย"]
+  ],
+  ecs: [
+    ["Resistor", "ตัวต้านทาน", "รี-ซิส-เตอร์", "A resistor limits the current in a circuit.", "ตัวต้านทานจำกัดกระแสในวงจร"],
+    ["Capacitor", "ตัวเก็บประจุ", "คะ-แพส-ซิ-เตอร์", "The capacitor stores electric charge.", "ตัวเก็บประจุเก็บประจุไฟฟ้า"],
+    ["Inductor", "ตัวเหนี่ยวนำ", "อิน-ดัค-เตอร์", "An inductor stores energy in a magnetic field.", "ตัวเหนี่ยวนำเก็บพลังงานในสนามแม่เหล็ก"],
+    ["Diode", "ไดโอด", "ได-โอด", "A diode lets current flow in one direction.", "ไดโอดให้กระแสไหลทางเดียว"],
+    ["Transistor", "ทรานซิสเตอร์", "แทรน-ซิส-เตอร์", "The transistor works as a switch.", "ทรานซิสเตอร์ทำหน้าที่เป็นสวิตช์"],
+    ["Integrated circuit", "วงจรรวม (ไอซี)", "อิน-ทิ-เกรท-เท็ด เซอร์-คิท", "This integrated circuit has eight pins.", "วงจรรวมตัวนี้มีแปดขา"],
+    ["Circuit board", "แผงวงจรพิมพ์", "เซอร์-คิท บอร์ด", "Solder the parts onto the circuit board.", "บัดกรีชิ้นส่วนลงบนแผงวงจรพิมพ์"],
+    ["Soldering iron", "หัวแร้งบัดกรี", "ซอด-เดอ-ริ่ง ไอ-เอิร์น", "Heat the soldering iron for one minute.", "อุ่นหัวแร้งหนึ่งนาที"],
+    ["Solder", "ลวดบัดกรี", "ซอด-เดอร์", "Touch the solder to the joint, not the iron.", "แตะลวดบัดกรีที่จุดต่อ ไม่ใช่ที่หัวแร้ง"],
+    ["Oscilloscope", "ออสซิลโลสโคป", "ออ-ซิล-โล-สโคป", "The oscilloscope shows the shape of the signal.", "ออสซิลโลสโคปแสดงรูปร่างของสัญญาณ"],
+    ["LED", "หลอดแอลอีดี", "แอล-อี-ดี", "The red LED means the power is on.", "แอลอีดีสีแดงแสดงว่าเปิดเครื่องอยู่", "L E D"],
+    ["Sensor", "เซนเซอร์", "เซน-เซอร์", "A sensor detects temperature changes.", "เซนเซอร์ตรวจจับอุณหภูมิที่เปลี่ยนไป"],
+    ["Microcontroller", "ไมโครคอนโทรลเลอร์", "ไม-โคร-คอน-โทร-เลอร์", "The microcontroller runs the program.", "ไมโครคอนโทรลเลอร์รันโปรแกรม"],
+    ["Relay", "รีเลย์", "รี-เลย์", "The relay switches the heavy load.", "รีเลย์สวิตช์โหลดที่ใช้กำลังมาก"],
+    ["Signal", "สัญญาณ", "ซิก-นัล", "The signal is weak and noisy.", "สัญญาณอ่อนและมีสัญญาณรบกวน"],
+    ["Frequency", "ความถี่", "ฟรี-เควน-ซี", "The frequency of mains power is 50 hertz.", "ความถี่ไฟบ้านคือ 50 เฮิรตซ์"],
+    ["Amplifier", "วงจรขยายสัญญาณ", "แอม-พลิ-ไฟ-เออร์", "The amplifier makes the signal stronger.", "วงจรขยายสัญญาณทำให้สัญญาณแรงขึ้น"]
+  ],
+  ind: [
+    ["Production line", "สายการผลิต", "โพร-ดัค-ชัน ไลน์", "The production line stops for cleaning every shift.", "สายการผลิตหยุดทำความสะอาดทุกกะ"],
+    ["Maintenance", "การบำรุงรักษา", "เมน-เท-แนนซ์", "Regular maintenance prevents breakdowns.", "การบำรุงรักษาสม่ำเสมอป้องกันเครื่องเสีย"],
+    ["Overhaul", "การซ่อมใหญ่", "โอ-เวอร์-ฮอล", "The pump needs a full overhaul.", "ปั๊มต้องซ่อมใหญ่"],
+    ["Safety", "ความปลอดภัย", "เซฟ-ตี้", "Safety comes first.", "ความปลอดภัยต้องมาก่อน"],
+    ["Inspection", "การตรวจสอบ", "อิน-สเปค-ชัน", "The inspection found a crack in the frame.", "การตรวจสอบพบรอยร้าวที่โครง"],
+    ["Quality control", "การควบคุมคุณภาพ", "ควอ-ลิ-ตี้ คอน-โทรล", "Quality control rejects every damaged part.", "การควบคุมคุณภาพคัดชิ้นส่วนที่เสียหายออกทุกชิ้น"],
+    ["Conveyor", "สายพานลำเลียง", "คอน-เวย์-เออร์", "The conveyor carries boxes to the packing area.", "สายพานลำเลียงขนกล่องไปยังจุดบรรจุ"],
+    ["Hydraulic", "ระบบไฮดรอลิก", "ไฮ-ดรอ-ลิก", "A hydraulic press uses oil under pressure.", "เครื่องอัดไฮดรอลิกใช้น้ำมันที่มีแรงดัน"],
+    ["Pneumatic", "ระบบนิวเมติก", "นิว-แมท-ติก", "Pneumatic tools run on compressed air.", "เครื่องมือนิวเมติกใช้ลมอัด"],
+    ["Valve", "วาล์ว", "แวลฟ์", "Close the valve before removing the pipe.", "ปิดวาล์วก่อนถอดท่อ"],
+    ["Pump", "ปั๊ม", "พัมพ์", "The pump moves water to the tank.", "ปั๊มสูบน้ำไปยังถัง"],
+    ["Pressure", "ความดัน", "เพรช-เชอร์", "Check the pressure gauge every hour.", "ตรวจเกจวัดความดันทุกชั่วโมง"],
+    ["Lubricant", "สารหล่อลื่น", "ลู-บริ-เคินท์", "Apply lubricant to the moving parts.", "ใส่สารหล่อลื่นที่ชิ้นส่วนที่เคลื่อนไหว"],
+    ["Automation", "ระบบอัตโนมัติ", "ออ-โต-เม-ชัน", "Automation reduces manual work in the factory.", "ระบบอัตโนมัติลดงานที่ใช้แรงคนในโรงงาน"],
+    ["PLC", "ตัวควบคุมโปรแกรมได้ (พีแอลซี)", "พี-แอล-ซี", "The PLC controls the whole machine.", "พีแอลซีควบคุมเครื่องจักรทั้งเครื่อง", "P L C"],
+    ["Safety goggles", "แว่นตานิรภัย", "เซฟ-ตี้ ก็อก-เกิลส์", "Put on safety goggles before grinding.", "สวมแว่นตานิรภัยก่อนเจียร"],
+    ["Breakdown", "เครื่องขัดข้อง", "เบรก-ดาวน์", "A breakdown stopped production for two hours.", "เครื่องขัดข้องทำให้การผลิตหยุดสองชั่วโมง"]
+  ]
+};
+
+(function () {
+  "use strict";
+
+  /* ---------- data ---------- */
+  var WORDS = [];
+  function bundled() {
+    var out = [];
+    CATS.forEach(function (c) {
+      RAW[c.id].forEach(function (r, i) {
+        out.push({ id: c.id + "-" + i, cat: c.id, order: i, en: r[0], th: r[1], rd: r[2], ex: r[3], exth: r[4], say: r[5] || "" });
+      });
+    });
+    return out;
+  }
+  function buildWords(list) {
+    var out = [];
+    CATS.forEach(function (c) {
+      list.filter(function (w) { return w.cat === c.id; })
+        .sort(function (x, y) { return (x.order || 0) - (y.order || 0) || (x.en < y.en ? -1 : 1); })
+        .forEach(function (w, i) {
+          out.push({ id: w.id, cat: c.id, order: w.order || 0, code: c.code + "-" + String(i + 1).padStart(2, "0"),
+                     en: w.en, th: w.th, rd: w.rd || "", ex: w.ex || "", exth: w.exth || "", sayRaw: w.say || "", say: w.say || w.en });
+        });
+    });
+    WORDS = out;
+  }
+  var byId = function (id) { return WORDS.find(function (w) { return w.id === id; }); };
+  var catOf = function (id) { return CATS.find(function (c) { return c.id === id; }); };
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+  };
+  var shuffle = function (a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  };
+  function pool(cat) { return cat === "all" ? WORDS : WORDS.filter(function (w) { return w.cat === cat; }); }
+  function catLabel(cat) { return cat === "all" ? "ทุกสาขา" : catOf(cat).name; }
+
+  /* ---------- storage ---------- */
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem("tw2." + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem("tw2." + k, JSON.stringify(v)); } catch (e) {} }
+  };
+
+  var TIME = {
+    easy:   { label: "สบาย 45 วิ", q: 45, m: 90 },
+    normal: { label: "ปกติ 30 วิ", q: 30, m: 60 },
+    off:    { label: "ปิดเวลา",    q: 0,  m: 0 }
+  };
+  var LEVELS = [[0, "ช่างฝึกหัด"], [150, "ช่างฝีมือ"], [500, "ช่างชำนาญ"], [1200, "หัวหน้าช่าง"], [2500, "ช่างเอก"]];
+  var LETTERS = ["ก", "ข", "ค", "ง", "จ"];
+
+  var cachedWords = store.get("words", null);
+  buildWords(cachedWords && cachedWords.length ? cachedWords : bundled());
+  var S = { screen: "login", cat: "all", idx: 0, reveal: false, hide: false, gcat: "all", time: "normal", qn: 4, dir: "en", match: null, quiz: null };
+  var cfg = store.get("settings", null);
+  if (cfg) {
+    if (TIME[cfg.time]) S.time = cfg.time;
+    if (cfg.qn === 5) S.qn = 5;
+    if (cfg.dir === "th") S.dir = "th";
+  }
+  var accounts = store.get("accounts", {});
+  var A = null;
+
+  function saveAcc() { store.set("accounts", accounts); cloudDirty(); }
+
+  /* ---------- name filter ---------- */
+  function norm(s) {
+    s = String(s).normalize("NFKC").toLowerCase().replace(/[​-‍﻿]/g, "");
+    s = s.replace(/0/g, "o").replace(/[1!|]/g, "i").replace(/3/g, "e").replace(/[4@]/g, "a").replace(/[5$]/g, "s");
+    s = s.replace(/[^a-z฀-๿]/g, "");
+    return s.replace(/([a-z฀-๿])\1+/g, "$1");
+  }
+  var BAD_SUB = ["fuck", "shit", "bitch", "cunt", "pussy", "asshole", "bastard", "whore", "slut", "nigger", "nigga", "faggot", "porn", "rapist", "wanker", "dildo", "penis", "vagina", "blowjob",
+    "ควย", "เหี้ย", "เย็ด", "สัส", "แตด", "ชาติหมา", "ระยำ", "ส้นตีน", "ไอ้สัตว์", "อีสัตว์", "ดอกทอง", "กะหรี่", "กระหรี่", "เงี่ยน", "แม่ง", "มึง", "ตอแหล", "จิ๋ม", "ชักว่าว", "ไอ้เชี่ย", "อีเชี่ย"].map(norm);
+  var BAD_EXACT = ["cock", "cum", "sex", "dick", "tits", "rape", "anus", "fag", "หี", "หำ", "เชี่ย", "จู๋", "กู"].map(norm);
+  var OK_WORDS = ["สัสดี", "แม่งาน", "เชี่ยว"].map(norm);
+  function badName(n) {
+    var s = norm(n);
+    if (!s) return false;
+    if (BAD_EXACT.indexOf(s) > -1) return true;
+    OK_WORDS.forEach(function (w) { s = s.split(w).join(""); });
+    return BAD_SUB.some(function (w) { return s.indexOf(w) > -1; });
+  }
+  function checkName(n) {
+    n = String(n || "").trim().replace(/\s+/g, " ");
+    if (!n) return "กรุณาใส่ชื่อ";
+    if (n.length > 24) return "ชื่อยาวเกินไป ใช้ไม่เกิน 24 ตัวอักษร";
+    if (badName(n)) return "ชื่อนี้ใช้ไม่ได้ กรุณาใช้ชื่อสุภาพ";
+    return "";
+  }
+  function safeName(n) {
+    n = String(n || "").trim().replace(/\s+/g, " ").slice(0, 24);
+    return checkName(n) ? "ผู้เรียน" + String(1000 + Math.floor(Math.random() * 9000)) : n;
+  }
+  function saveCfg() { store.set("settings", { time: S.time, qn: S.qn, dir: S.dir }); }
+  function fmtDate(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function touchDay() {
+    var t = fmtDate(new Date());
+    if (A.streak.last === t) return;
+    var y = new Date(); y.setDate(y.getDate() - 1);
+    A.streak.n = A.streak.last === fmtDate(y) ? A.streak.n + 1 : 1;
+    A.streak.last = t;
+  }
+  function newAcct(id, name) {
+    return { id: id, name: name, email: id === "guest" ? "" : id, created: Date.now(), cloud: false, auto: true, points: 0, known: [], got: [],
+             best: { match: 0, quiz: 0 }, played: { match: 0, quiz: 0 }, streak: { last: "", n: 0 } };
+  }
+  function addPts(n) {
+    A.points += n; touchDay(); saveAcc();
+    var p = $("#pill b"); if (p) p.textContent = A.points;
+  }
+  function isKnown(id) { return A.known.indexOf(id) > -1; }
+  function catKnown(cat) { return pool(cat).filter(function (w) { return isKnown(w.id); }).length; }
+  function level(p) {
+    var i = 0;
+    LEVELS.forEach(function (l, k) { if (p >= l[0]) i = k; });
+    var next = LEVELS[i + 1];
+    return { name: LEVELS[i][1], next: next, pct: next ? (p - LEVELS[i][0]) / (next[0] - LEVELS[i][0]) : 1 };
+  }
+
+  /* ---------- cloud sync (Firebase Auth + Firestore over REST) ---------- */
+  var CLOUD = (window.TW_CLOUD && window.TW_CLOUD.apiKey && window.TW_CLOUD.projectId) ? window.TW_CLOUD : null;
+  var CS = store.get("cloud", null);            // { email, uid, refresh }
+  var tok = { id: "", exp: 0 };
+  var sync = { state: "", at: 0, timer: 0, busy: false, dirty: false };
+
+  var CERR = {
+    EMAIL_EXISTS: "อีเมลนี้สมัครไว้แล้ว ให้กดเข้าสู่ระบบ",
+    INVALID_LOGIN_CREDENTIALS: "อีเมลหรือรหัสผ่านไม่ถูกต้อง",
+    INVALID_PASSWORD: "อีเมลหรือรหัสผ่านไม่ถูกต้อง",
+    EMAIL_NOT_FOUND: "ไม่พบอีเมลนี้ ลองสมัครสมาชิกก่อน",
+    WEAK_PASSWORD: "รหัสผ่านต้องยาวอย่างน้อย 6 ตัวอักษร",
+    INVALID_EMAIL: "รูปแบบอีเมลไม่ถูกต้อง",
+    TOO_MANY_ATTEMPTS_TRY_LATER: "ลองหลายครั้งเกินไป รอสักครู่แล้วลองใหม่",
+    USER_DISABLED: "บัญชีนี้ถูกระงับ",
+    OPERATION_NOT_ALLOWED: "ผู้ดูแลยังไม่ได้เปิดการล็อกอินด้วยอีเมลและรหัสผ่าน",
+    NETWORK: "เชื่อมต่ออินเทอร์เน็ตไม่ได้ ตรวจสอบสัญญาณแล้วลองใหม่"
+  };
+  function cerr(e) {
+    var c = String((e && e.code) || "").split(/[\s:]/)[0];
+    return CERR[c] || "เกิดข้อผิดพลาด ลองใหม่อีกครั้ง";
+  }
+  function cfetch(url, opt) {
+    return fetch(url, opt).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) {
+          var e = new Error("HTTP " + r.status);
+          e.status = r.status; e.code = j && j.error && j.error.message;
+          throw e;
+        }
+        return j;
+      });
+    }, function () { var e = new Error("NETWORK"); e.code = "NETWORK"; throw e; });
+  }
+  function setTok(j) {
+    tok.id = j.idToken || j.id_token;
+    tok.exp = Date.now() + (+(j.expiresIn || j.expires_in) || 3600) * 1000 - 60000;
+    CS = { email: (CS && CS.email) || "", uid: j.localId || j.user_id, refresh: j.refreshToken || j.refresh_token };
+    return j;
+  }
+  function authCall(kind, email, pw) {
+    return cfetch("https://identitytoolkit.googleapis.com/v1/accounts:" + kind + "?key=" + CLOUD.apiKey, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, password: pw, returnSecureToken: true })
+    }).then(setTok);
+  }
+  function ensureTok() {
+    if (tok.id && Date.now() < tok.exp) return Promise.resolve(tok.id);
+    if (!CS || !CS.refresh) return Promise.reject(new Error("NOAUTH"));
+    return cfetch("https://securetoken.googleapis.com/v1/token?key=" + CLOUD.apiKey, {
+      method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(CS.refresh)
+    }).then(function (j) { var em = CS.email; setTok(j); CS.email = em; store.set("cloud", CS); return tok.id; });
+  }
+  function fsBase() { return "https://firestore.googleapis.com/v1/projects/" + CLOUD.projectId + "/databases/(default)/documents"; }
+  function fsName(path) { return "projects/" + CLOUD.projectId + "/databases/(default)/documents/" + path; }
+  function docUrl() { return fsBase() + "/users/" + CS.uid; }
+  function iv(n) { return { integerValue: String(Math.round(+n || 0)) }; }
+  function sv(t) { return { stringValue: String(t == null ? "" : t) }; }
+  function fv(f) {
+    if (!f) return "";
+    if (f.stringValue !== undefined) return f.stringValue;
+    if (f.integerValue !== undefined) return +f.integerValue;
+    if (f.doubleValue !== undefined) return f.doubleValue;
+    return "";
+  }
+  function authH(t) { return { Authorization: "Bearer " + t, "Content-Type": "application/json" }; }
+  function pull() {
+    return ensureTok().then(function (t) {
+      return cfetch(docUrl(), { headers: { Authorization: "Bearer " + t } });
+    }).then(function (d) {
+      try { return JSON.parse(d.fields.data.stringValue); } catch (e) { return null; }
+    }, function (e) { if (e.status === 404) return null; throw e; });
+  }
+  function push() {
+    var uid = CS && CS.uid;
+    A.updated = Date.now();
+    var body = JSON.stringify({ writes: [
+      { update: { name: fsName("users/" + uid), fields: { data: sv(JSON.stringify(A)) } } },
+      { update: { name: fsName("scores/" + uid), fields: { name: sv(A.name), points: iv(A.points), known: iv(catKnown("all")), played: iv(A.played.match + A.played.quiz), streak: iv(A.streak.n), updated: iv(A.updated) } } }
+    ] });
+    return ensureTok().then(function (t) { return cfetch(fsBase() + ":commit", { method: "POST", headers: authH(t), body: body }); });
+  }
+  function mergeAcc(a, b) {
+    if (!b) return a;
+    var u = function (x, y) { var o = {}; (x || []).concat(y || []).forEach(function (i) { o[i] = 1; }); return Object.keys(o); };
+    a.points = Math.max(a.points || 0, b.points || 0);
+    a.known = u(a.known, b.known); a.got = u(a.got, b.got);
+    ["match", "quiz"].forEach(function (k) {
+      a.best[k] = Math.max(a.best[k] || 0, (b.best || {})[k] || 0);
+      a.played[k] = Math.max(a.played[k] || 0, (b.played || {})[k] || 0);
+    });
+    var bs = b.streak || {};
+    if ((bs.last || "") > (a.streak.last || "")) a.streak = { last: bs.last, n: bs.n || 0 };
+    else if (bs.last && bs.last === a.streak.last) a.streak.n = Math.max(a.streak.n || 0, bs.n || 0);
+    if (a.auto && b.name) { a.name = b.name; a.auto = !!b.auto; }
+    return a;
+  }
+  function paintSync() {
+    var el = document.querySelector("#sync");
+    if (!el) return;
+    el.textContent = sync.state === "ok" ? "ซิงค์แล้ว" : sync.state === "wait" ? "กำลังซิงค์..." : sync.state === "fail" ? "ซิงค์ไม่สำเร็จ จะลองใหม่เมื่อมีสัญญาณ" : "";
+  }
+  function cloudDirty() {
+    if (!CLOUD || !A || !A.cloud || !CS) return;
+    sync.dirty = true; sync.state = "wait"; paintSync();
+    clearTimeout(sync.timer); sync.timer = setTimeout(flush, 1500);
+  }
+  function flush() {
+    if (sync.busy || !sync.dirty || !A || !A.cloud || !CS) return Promise.resolve();
+    sync.busy = true; sync.dirty = false;
+    return push().then(function () { sync.state = "ok"; sync.at = Date.now(); }, function () { sync.state = "fail"; sync.dirty = true; })
+      .then(function () { sync.busy = false; paintSync(); if (sync.dirty && sync.state === "ok") return flush(); });
+  }
+  function syncDown() {
+    if (!CLOUD || !A || !A.cloud || !CS) return Promise.resolve();
+    sync.state = "wait"; paintSync();
+    return pull().then(function (r) {
+      if (!A) return;
+      mergeAcc(A, r); store.set("accounts", accounts); sync.dirty = true;
+      if (["learn", "games", "me"].indexOf(S.screen) > -1) render();
+      return flush();
+    }, function () { sync.state = "fail"; paintSync(); });
+  }
+  function cloudEnter(email, pw, name, create) {
+    return authCall(create ? "signUp" : "signInWithPassword", email, pw).then(function () {
+      CS.email = email; store.set("cloud", CS);
+      return create ? null : pull().catch(function () { return null; });
+    }).then(function (remote) {
+      var a = accounts[email];
+      if (!a) a = accounts[email] = newAcct(email, name || safeName(email.split("@")[0]));
+      else if (name) { a.name = name; a.auto = false; }
+      if (name) a.auto = false;
+      a.cloud = true; mergeAcc(a, remote);
+      if (badName(a.name)) a.name = safeName("");
+      A = a; store.set("current", email); sync.dirty = true; saveAcc();
+      toast("ยินดีต้อนรับ " + A.name);
+      go("learn");
+      checkAdmin(); loadWords();
+    });
+  }
+
+  /* ---------- database: words, leaderboard, teacher ---------- */
+  var adminSaved = store.get("admin", null);
+  var ADMIN = !!(adminSaved && adminSaved.v && CS && adminSaved.uid === CS.uid);
+  var dbWords = -1;     // number of words in the database (-1 = unknown)
+  var LB = { rows: null, state: "" };
+  var TS = { tab: "students", rows: null, state: "", sort: "points", q: "", wcat: "all", wq: "", edit: null, del: null, err: "", busy: false };
+
+  function runQuery(q, authed) {
+    var url = fsBase() + ":runQuery" + (authed ? "" : "?key=" + encodeURIComponent(CLOUD.apiKey));
+    var h = authed ? ensureTok().then(authH) : Promise.resolve({ "Content-Type": "application/json" });
+    return h.then(function (hd) { return cfetch(url, { method: "POST", headers: hd, body: JSON.stringify({ structuredQuery: q }) }); })
+      .then(function (arr) { return (arr || []).filter(function (r) { return r.document; }).map(function (r) { return r.document; }); });
+  }
+  function checkAdmin() {
+    if (!CLOUD || !CS) return Promise.resolve();
+    return ensureTok().then(function (t) { return cfetch(fsBase() + "/admins/" + CS.uid, { headers: authH(t) }); })
+      .then(function () { return true; }, function (e) { if (e.status === 404 || e.status === 403) return false; throw e; })
+      .then(function (v) {
+        ADMIN = v; store.set("admin", { uid: CS.uid, v: v });
+        if (!v && S.screen === "teacher") go("learn"); else renderNav();
+      }, function () {});
+  }
+  function fetchWords() {
+    return runQuery({ from: [{ collectionId: "words" }], limit: 2000 }, false).then(function (docs) {
+      return docs.map(function (d) {
+        var f = d.fields || {};
+        return { id: d.name.split("/").pop(), cat: fv(f.cat), order: +fv(f.order) || 0, en: fv(f.en), th: fv(f.th), rd: fv(f.rd), ex: fv(f.ex), exth: fv(f.exth), say: fv(f.say) };
+      }).filter(function (w) { return w.en && w.th && catOf(w.cat); });
+    });
+  }
+  function loadWords() {
+    if (!CLOUD) return Promise.resolve();
+    return fetchWords().then(function (arr) {
+      dbWords = arr.length;
+      store.set("words", arr);
+      if (S.screen === "match" || S.screen === "quiz") return;
+      buildWords(arr.length ? arr : bundled());
+      if (["learn", "games", "me"].indexOf(S.screen) > -1) { S.match = null; S.quiz = null; }
+      if (["login", "learn", "study", "games", "me", "teacher"].indexOf(S.screen) > -1) render();
+    }, function () {});
+  }
+  function loadBoard() {
+    if (!CLOUD || !A || !A.cloud) return;
+    LB.state = "load";
+    runQuery({ from: [{ collectionId: "scores" }], orderBy: [{ field: { fieldPath: "points" }, direction: "DESCENDING" }], limit: 20 }, true).then(function (docs) {
+      LB.rows = docs.map(function (d) {
+        var f = d.fields || {};
+        return { uid: d.name.split("/").pop(), name: fv(f.name), points: +fv(f.points) || 0, known: +fv(f.known) || 0 };
+      });
+      LB.state = "ok"; if (S.screen === "me") render();
+    }, function () { LB.state = "fail"; if (S.screen === "me") render(); });
+  }
+  function loadStudents() {
+    TS.state = "load"; TS.rows = null;
+    runQuery({ from: [{ collectionId: "users" }], limit: 500 }, true).then(function (docs) {
+      TS.rows = docs.map(function (d) { try { return JSON.parse(fv((d.fields || {}).data)); } catch (e) { return null; } }).filter(Boolean);
+      TS.state = "ok"; if (S.screen === "teacher") render();
+    }, function () { TS.state = "fail"; if (S.screen === "teacher") render(); });
+  }
+  function wordFields(w) {
+    return { cat: sv(w.cat), en: sv(w.en), th: sv(w.th), rd: sv(w.rd), ex: sv(w.ex), exth: sv(w.exth), say: sv(w.say), order: iv(w.order) };
+  }
+  function saveWord(w) {
+    return ensureTok().then(function (t) {
+      return cfetch(fsBase() + "/words/" + encodeURIComponent(w.id), { method: "PATCH", headers: authH(t), body: JSON.stringify({ fields: wordFields(w) }) });
+    });
+  }
+  function deleteWord(id) {
+    return ensureTok().then(function (t) { return cfetch(fsBase() + "/words/" + encodeURIComponent(id), { method: "DELETE", headers: authH(t) }); });
+  }
+  function seedWords() {
+    var writes = bundled().map(function (w) { return { update: { name: fsName("words/" + w.id), fields: wordFields(w) } }; });
+    return ensureTok().then(function (t) { return cfetch(fsBase() + ":commit", { method: "POST", headers: authH(t), body: JSON.stringify({ writes: writes }) }); });
+  }
+  function wordOps(promise, okMsg) {
+    TS.busy = true; TS.err = ""; render();
+    promise.then(function () { TS.busy = false; toast(okMsg); return loadWords(); }, function (e) {
+      TS.busy = false; TS.err = e && e.status === 403 ? "บัญชีนี้ยังไม่มีสิทธิ์ครู ตรวจสอบเอกสารใน admins" : cerr(e); render();
+    }).then(function () { if (!TS.err) { TS.edit = null; TS.del = null; } render(); });
+  }
+
+  /* ---------- icons ---------- */
+  function svg(inner, s, fill) {
+    return '<svg viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="' + (fill || "none") + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + "</svg>";
+  }
+  var I = {
+    book: svg('<path d="M4 5.5c2.7-1.4 5.3-1.4 8 .4 2.7-1.8 5.3-1.8 8-.4v13c-2.7-1.4-5.3-1.4-8 .4-2.7-1.8-5.3-1.8-8-.4z"/><path d="M12 6v13"/>', 24),
+    game: svg('<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="18" cy="14" r=".6"/>', 24),
+    user: svg('<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>', 24),
+    back: svg('<path d="M15 5l-7 7 7 7"/>', 24),
+    next: svg('<path d="M9 5l7 7-7 7"/>', 22),
+    check: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 20),
+    spk: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12"/></svg>',
+    match: svg('<circle cx="5" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.4 6.8l9.2 10.4M7.4 17.2l9.2-10.4"/>', 30),
+    quiz: svg('<path d="M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11"/><path d="M3.5 12l1 1 2-2.4" stroke-width="1.6"/>', 30),
+    teacher: svg('<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>', 24),
+    star: svg('<path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z"/>', 18, "currentColor")
+  };
+  function starIcon(on) {
+    return svg('<path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z"/>', 36, on ? "currentColor" : "none");
+  }
+  function stars(n) {
+    return '<div class="stars" aria-label="' + n + ' ดาว">' + [1, 2, 3].map(function (i) { return starIcon(i <= n); }).join("") + "</div>";
+  }
+  function gearSvg(size) {
+    var n = 8, cx = 12, cy = 12, rO = 10.5, rI = 8, hole = 3.4, pts = [];
+    for (var i = 0; i < n; i++) {
+      var a = i * 2 * Math.PI / n, w1 = Math.PI / n * 0.62, w2 = Math.PI / n * 0.36;
+      [[a - w1, rI], [a - w2, rO], [a + w2, rO], [a + w1, rI]].forEach(function (p) {
+        pts.push((cx + p[1] * Math.cos(p[0])).toFixed(2) + " " + (cy + p[1] * Math.sin(p[0])).toFixed(2));
+      });
+    }
+    var d = "M" + pts.join("L") + "ZM" + (cx - hole) + " " + cy + "a" + hole + " " + hole + " 0 1 0 " + (hole * 2) + " 0a" + hole + " " + hole + " 0 1 0 " + (-hole * 2) + " 0Z";
+    return '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="' + d + '"/></svg>';
+  }
+
+  /* ---------- speech + toast ---------- */
+  var voice = null;
+  function pickVoice() {
+    if (!("speechSynthesis" in window)) return;
+    var vs = speechSynthesis.getVoices() || [];
+    voice = vs.find(function (v) { return /^en[-_]US/i.test(v.lang); }) || vs.find(function (v) { return /^en/i.test(v.lang); }) || null;
+  }
+  if ("speechSynthesis" in window) { pickVoice(); try { speechSynthesis.addEventListener("voiceschanged", pickVoice); } catch (e) {} }
+  var toastTimer = 0;
+  function toast(msg) {
+    var t = $("#toast"); t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, 2200);
+  }
+  function speak(text, rate) {
+    if (!("speechSynthesis" in window)) { toast("อุปกรณ์นี้ไม่รองรับเสียงพูด"); return; }
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US"; u.rate = rate || 0.9; if (voice) u.voice = voice;
+      speechSynthesis.speak(u);
+    } catch (e) { toast("เล่นเสียงไม่ได้ในอุปกรณ์นี้"); }
+  }
+
+  /* ---------- timer ---------- */
+  var T = { h: 0, left: 0, total: 0, last: 0, cb: null };
+  function stopTimer() { clearInterval(T.h); T.h = 0; }
+  function startTimer(sec, cb) {
+    stopTimer();
+    T.total = sec * 1000; T.left = T.total; T.cb = cb; T.last = performance.now();
+    if (!sec) return;
+    T.h = setInterval(tick, 100);
+  }
+  function frac() { return T.total ? T.left / T.total : 0; }
+  function tick() {
+    var now = performance.now(), dt = Math.min(now - T.last, 300);
+    T.last = now;
+    if (document.hidden) return;
+    T.left -= dt;
+    if (T.left <= 0) { T.left = 0; drawTimer(); stopTimer(); if (T.cb) T.cb(); return; }
+    drawTimer();
+  }
+  function drawTimer() {
+    var n = $("#tnum"), b = $("#tbar"), p = $("#tpill");
+    if (!n) return;
+    var s = Math.ceil(T.left / 1000);
+    n.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    var low = frac() < 0.25;
+    if (b) { b.style.width = (frac() * 100) + "%"; b.classList.toggle("low", low); }
+    if (p) p.classList.toggle("low", low);
+  }
+  function timerBits() {
+    if (!T.total) return { pill: '<div class="tpill off">ไม่จับเวลา</div>', bar: "" };
+    return { pill: '<div class="tpill" id="tpill"><span id="tnum">0:00</span></div>', bar: '<div class="tbar"><i id="tbar"></i></div>' };
+  }
+
+  /* ---------- shared view pieces ---------- */
+  function appbar() {
+    return '<header class="appbar"><div class="brand"><span class="logo">' + gearSvg(26) + "</span><div><b>ศัพท์ช่าง</b><small>" + esc(A.name) + "</small></div></div>" +
+      '<div class="pill" id="pill" aria-label="คะแนนสะสม">' + I.star + "<b>" + A.points + "</b></div></header>";
+  }
+  function subbar(title, sub, extra) {
+    return '<div class="subbar"><button class="iconbtn" data-act="back" aria-label="กลับ">' + I.back + '</button><div class="st"><b>' + esc(title) + "</b>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</div>" + (extra || "") + "</div>";
+  }
+  function renderNav() {
+    var n = $("#nav");
+    var show = ["learn", "games", "me", "teacher"].indexOf(S.screen) > -1;
+    n.hidden = !show;
+    if (!show) { n.innerHTML = ""; return; }
+    var items = [["learn", "เรียน", I.book], ["games", "เกม", I.game], ["me", "คะแนน", I.user]];
+    if (ADMIN && A && A.cloud) items.push(["teacher", "ครู", I.teacher]);
+    n.innerHTML = '<div class="navin" style="grid-template-columns:repeat(' + items.length + ',1fr)">' + items.map(function (it) {
+      return '<button class="nb" data-act="nav" data-s="' + it[0] + '"' + (S.screen === it[0] ? ' aria-current="page"' : "") + '><span class="ic">' + it[2] + "</span>" + it[1] + "</button>";
+    }).join("") + "</div>";
+  }
+
+  /* ---------- login ---------- */
+  function viewLogin() {
+    var ids = Object.keys(accounts);
+    var list = (!CLOUD && ids.length) ? '<div class="accts"><p class="label">บัญชีที่เคยใช้บนเครื่องนี้</p>' + ids.map(function (id) {
+      var a = accounts[id];
+      return '<button class="acct" data-act="pickacct" data-id="' + esc(id) + '">' + esc(a.name) + "<span>" + a.points + " คะแนน</span></button>";
+    }).join("") + "</div>" : "";
+    var pw = CLOUD ? '<div class="field"><label for="pw">รหัสผ่าน</label><input id="pw" type="password" autocomplete="current-password" minlength="6" placeholder="อย่างน้อย 6 ตัวอักษร"></div>' : "";
+    var nmLabel = CLOUD ? "ชื่อที่ใช้แสดง (ใส่เมื่อสมัครใหม่)" : "ชื่อที่ใช้แสดง (ไม่ใส่ก็ได้)";
+    var buttons = CLOUD
+      ? '<button class="btn primary big" type="submit">เข้าสู่ระบบ</button><button class="btn big" type="button" data-act="signup">สมัครสมาชิกใหม่</button><button class="link" type="button" data-act="reset">ลืมรหัสผ่าน</button>'
+      : '<button class="btn primary big" type="submit">เข้าใช้งาน</button>';
+    var note = CLOUD ? "ใช้อีเมลและรหัสผ่านเดียวกัน เปิดได้ทุกเครื่อง คะแนนและความคืบหน้าจะซิงค์ให้อัตโนมัติ"
+                     : "คะแนนเก็บไว้ในเครื่องนี้ แยกตามอีเมล ยังไม่ซิงค์ข้ามเครื่อง";
+    return '<section class="login"><span class="logo">' + gearSvg(44) + "</span>" +
+      "<h1>ศัพท์ช่างอุตสาหกรรม</h1><p>" + WORDS.length + " คำ ฟังเสียง เล่นเกม สะสมคะแนน</p>" +
+      '<form id="lf" novalidate><div class="field"><label for="em">อีเมล</label><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="example@email.com"></div>' + pw +
+      '<div class="field"><label for="nm">' + nmLabel + '</label><input id="nm" type="text" autocomplete="nickname" maxlength="24" placeholder="เช่น สมชาย"></div>' +
+      '<p class="err" id="lerr" role="alert" hidden></p>' + buttons + "</form>" +
+      list + '<button class="link" data-act="guest">ลองเล่นก่อนโดยไม่ล็อกอิน</button>' +
+      '<p class="note">' + note + "</p></section>";
+  }
+  function lmsg(text, ok) {
+    var e = $("#lerr");
+    if (!e) return;
+    e.textContent = text; e.hidden = !text; e.className = "err" + (ok ? " ok" : "");
+  }
+  function doLogin(id, name) {
+    if (!accounts[id]) accounts[id] = newAcct(id, safeName(name || String(id).split("@")[0]));
+    else if (name) { accounts[id].name = name; accounts[id].auto = false; }
+    if (badName(accounts[id].name)) accounts[id].name = safeName("");
+    A = accounts[id]; store.set("current", id); saveAcc();
+    toast("ยินดีต้อนรับ " + A.name);
+    go("learn");
+  }
+  function logout() {
+    stopTimer();
+    var done = function () { A = null; CS = null; tok.id = ""; ADMIN = false; TS.rows = null; TS.state = ""; LB.rows = null; store.set("admin", null); store.set("cloud", null); store.set("current", ""); S.match = null; S.quiz = null; go("login"); };
+    if (A && A.cloud && sync.dirty) { flush().then(done, done); } else done();
+  }
+
+  /* ---------- learn ---------- */
+  function viewLearnHome() {
+    var tot = WORDS.length, kn = catKnown("all");
+    var cards = CATS.map(function (c) {
+      var n = pool(c.id).length, k = catKnown(c.id);
+      return '<button class="catcard" data-cat="' + c.id + '" data-act="open" data-c="' + c.id + '"><span class="tag">' + c.code + "</span><b>" + esc(c.name) +
+        '</b><span class="meta">จำได้ ' + k + " / " + n + '</span><span class="bar"><i style="width:' + (k / n * 100) + '%"></i></span></button>';
+    }).join("");
+    return appbar() + '<h2 class="h2">เรียนศัพท์</h2><p class="intro">เลือกสาขาที่อยากเรียน แล้วกดฟังเสียงได้เลย</p>' +
+      '<div class="card summary"><span class="label">ความคืบหน้าทั้งหมด</span><div class="big">' + kn + "<small> / " + tot + ' คำ</small></div><span class="bar"><i style="width:' + (kn / tot * 100) + '%"></i></span></div>' +
+      '<div class="catgrid">' + cards +
+      '<button class="catcard wide" data-act="open" data-c="all"><span class="tag plain">ALL</span><span><b>เรียนทุกสาขารวมกัน</b><span class="meta" style="display:block">' + tot + " คำ</span></span></button></div>";
+  }
+  function viewStudy() {
+    var p = pool(S.cat);
+    if (S.idx >= p.length) S.idx = 0;
+    var w = p[S.idx], c = catOf(w.cat), known = isKnown(w.id);
+    var meaning = (S.hide && !S.reveal)
+      ? '<button class="reveal" data-act="reveal">แตะเพื่อดูความหมาย</button>'
+      : '<div class="th">' + esc(w.th) + "</div>";
+    var list = p.map(function (x, i) {
+      return '<li><button class="wl' + (i === S.idx ? " on" : "") + '" data-cat="' + x.cat + '" data-act="jump" data-i="' + i + '"><span class="wc">' + x.code + "</span>" +
+        '<span><span class="we">' + esc(x.en) + '</span><span class="wt">' + esc(x.th) + "</span></span>" + (isKnown(x.id) ? I.check : "<span></span>") + "</button></li>";
+    }).join("");
+    return subbar(catLabel(S.cat), p.length + " คำ · จำได้ " + catKnown(S.cat)) +
+      '<article class="card" data-cat="' + w.cat + '"><div class="card-top"><span class="tag">' + w.code + '</span><span class="catname">' + esc(c.name) + '</span><span class="count">' + (S.idx + 1) + " / " + p.length + "</span></div>" +
+      '<h2 class="en">' + esc(w.en) + '</h2><p class="rd">อ่านว่า ' + esc(w.rd) + "</p>" +
+      '<div class="row"><button class="btn primary" data-act="say">' + I.spk + ' ฟังเสียง</button><button class="btn" data-act="slow">ฟังช้าๆ</button></div>' +
+      '<div class="meaning">' + meaning + "</div>" +
+      '<div class="ex"><p lang="en">' + esc(w.ex) + '</p><p class="exth">' + esc(w.exth) + '</p><button class="btn sm" data-act="sayex">' + I.spk + " ฟังประโยค</button></div>" +
+      '<div class="cardnav"><button class="btn" data-act="prev">ก่อนหน้า</button><button class="btn' + (known ? " known" : "") + '" data-act="known" aria-pressed="' + known + '">' + (known ? I.check + " จำได้แล้ว" : "ยังไม่แน่ใจ") + '</button><button class="btn" data-act="next">ถัดไป</button></div></article>' +
+      '<label class="switch"><input type="checkbox" id="hide"' + (S.hide ? " checked" : "") + "> ซ่อนความหมายไว้ก่อน แล้วลองทายในใจ</label>" +
+      '<p class="listhead">รายการคำศัพท์ แตะเพื่อเปิดดูและฟังเสียง</p><ul class="wordlist">' + list + "</ul>";
+  }
+  function learnMove(d) { var n = pool(S.cat).length; S.idx = (S.idx + d + n) % n; S.reveal = false; render(); }
+  function toggleKnown(w) {
+    if (isKnown(w.id)) A.known.splice(A.known.indexOf(w.id), 1);
+    else A.known.push(w.id);
+    saveAcc(); render();
+  }
+
+  /* ---------- games home ---------- */
+  function viewGames() {
+    var chips = '<button class="chip" data-act="gcat" data-c="all" aria-pressed="' + (S.gcat === "all") + '">ทั้งหมด</button>' +
+      CATS.map(function (c) { return '<button class="chip" data-cat="' + c.id + '" data-act="gcat" data-c="' + c.id + '" aria-pressed="' + (S.gcat === c.id) + '"><i></i>' + esc(c.name) + "</button>"; }).join("");
+    function seg(act, val, opts) {
+      return '<div class="seg" role="group">' + opts.map(function (o) { return '<button data-act="' + act + '" data-v="' + o[0] + '" aria-pressed="' + (String(val) === String(o[0])) + '">' + o[1] + "</button>"; }).join("") + "</div>";
+    }
+    return appbar() + '<h2 class="h2">เล่นเกม</h2><p class="intro">ตอบถูกได้คะแนน ตอบเร็วได้โบนัส</p>' +
+      '<div class="label">เลือกสาขา</div><div class="scroller">' + chips + "</div>" +
+      '<button class="gamecard" data-act="play" data-g="match"><span class="gi">' + I.match + '</span><span><b>เกมโยงคำ</b><span class="gd">จับคู่คำอังกฤษกับความหมาย 5 คู่</span><span class="gb">คะแนนสูงสุด ' + A.best.match + "</span></span>" + I.next + "</button>" +
+      '<button class="gamecard" data-act="play" data-g="quiz"><span class="gi">' + I.quiz + '</span><span><b>เกมเลือกคำตอบ</b><span class="gd">ตอบ 10 ข้อ เลือกจาก ' + S.qn + ' ตัวเลือก</span><span class="gb">คะแนนสูงสุด ' + A.best.quiz + "</span></span>" + I.next + "</button>" +
+      '<div class="card settings"><div class="setrow"><span>เวลา</span>' + seg("time", S.time, [["easy", "สบาย"], ["normal", "ปกติ"], ["off", "ปิด"]]) + "</div>" +
+      '<div class="setrow"><span>จำนวนตัวเลือก</span>' + seg("qn", S.qn, [[4, "4 ข้อ"], [5, "5 ข้อ"]]) + "</div>" +
+      '<div class="setrow"><span>โจทย์เกมเลือกตอบ</span>' + seg("qdir", S.dir, [["en", "อังกฤษ → ไทย"], ["th", "ไทย → อังกฤษ"]]) + "</div>" +
+      '<p class="note">เวลาแบบสบายให้ 45 วินาทีต่อข้อ แบบปกติ 30 วินาทีต่อข้อ เกมโยงคำให้ 90 และ 60 วินาทีต่อรอบ</p></div>';
+  }
+
+  /* ---------- match ---------- */
+  function newMatch() {
+    var picks = shuffle(pool(S.gcat)).slice(0, 5), ids = picks.map(function (w) { return w.id; });
+    S.match = { items: picks, L: shuffle(ids), R: shuffle(ids), sel: null, done: [], miss: 0, flash: null, state: "play", pts: null, isBest: false };
+    startTimer(TIME[S.time].m, function () { settleMatch("time"); render(); });
+  }
+  function settleMatch(reason) {
+    var m = S.match;
+    if (!m || m.state !== "play") return;
+    var f = frac(); stopTimer();
+    var base = m.done.length * 10, perfect = 0, speed = 0;
+    if (reason === "done") { if (m.miss === 0) perfect = 20; if (T.total) speed = Math.round(f * 10); }
+    var total = base + perfect + speed;
+    m.state = reason === "done" ? "done" : reason === "time" ? "timeout" : "quit";
+    m.pts = { base: base, perfect: perfect, speed: speed, total: total };
+    if (total) addPts(total);
+    if (reason !== "quit") {
+      A.played.match++;
+      if (total > A.best.match) { A.best.match = total; m.isBest = true; }
+      saveAcc();
+    }
+  }
+  function viewMatch() {
+    if (!S.match) newMatch();
+    var m = S.match, tb = timerBits(), over = m.state !== "play";
+    function col(side, ids) {
+      return ids.map(function (id) {
+        var w = byId(id), done = m.done.indexOf(id) > -1;
+        var sel = m.sel && m.sel.side === side && m.sel.id === id;
+        var bad = m.flash && ((m.flash.a.side === side && m.flash.a.id === id) || (m.flash.b.side === side && m.flash.b.id === id));
+        var cls = "mbtn " + (side === "L" ? "en" : "th") + (done ? " done" : "") + (sel ? " sel" : "") + (bad ? " bad" : "");
+        return '<button class="' + cls + '" data-act="mpick" data-side="' + side + '" data-id="' + id + '"' + (done || over ? " disabled" : "") + ' aria-pressed="' + (!!sel) + '">' + esc(side === "L" ? w.en : w.th) + "</button>";
+      }).join("");
+    }
+    var out = '<div class="playbar"><div class="playrow"><button class="iconbtn" data-act="back" aria-label="ออกจากเกม">' + I.back + '</button><div class="pt"><b>เกมโยงคำ</b><small>' + esc(catLabel(S.gcat)) + "</small></div>" + (over ? "" : tb.pill) + "</div>" + (over ? "" : tb.bar) + "</div>" +
+      (over ? "" : '<p class="note">แตะคำอังกฤษ แล้วแตะความหมายภาษาไทยที่ตรงกัน</p>') +
+      '<div class="status"><span>จับคู่แล้ว <b>' + m.done.length + " / " + m.items.length + "</b></span><span>พลาด <b>" + m.miss + "</b> ครั้ง</span></div>" +
+      '<div class="match"><div class="col">' + col("L", m.L) + '</div><div class="col">' + col("R", m.R) + "</div></div>";
+    if (over && m.pts) {
+      var n = m.state === "done" ? (m.miss === 0 ? 3 : m.miss <= 2 ? 2 : 1) : (m.done.length >= 3 ? 1 : 0);
+      var title = m.state === "done" ? (m.miss === 0 ? "จับคู่ถูกหมด ไม่พลาดเลย" : "จับคู่ครบแล้ว") : "หมดเวลา";
+      out += '<section class="card sum" aria-label="สรุปผล">' + stars(n) + "<strong>" + title + '</strong><div class="pts">+' + m.pts.total + "<small> คะแนน</small></div>" +
+        '<div class="break"><div><span>จับคู่ถูก ' + m.done.length + " × 10</span><b>" + m.pts.base + "</b></div>" +
+        (m.pts.perfect ? '<div><span>ไม่พลาดเลย</span><b>+' + m.pts.perfect + "</b></div>" : "") +
+        (m.pts.speed ? '<div><span>โบนัสความเร็ว</span><b>+' + m.pts.speed + "</b></div>" : "") + "</div>" +
+        '<p class="best">คะแนนสะสมรวม ' + A.points + (m.isBest ? " · สถิติใหม่ของรอบนี้" : " · สูงสุด " + A.best.match) + "</p>" +
+        '<div class="actions"><button class="btn primary big" data-act="mnew">เล่นอีกรอบ</button><button class="btn big" data-act="back">กลับหน้าเกม</button></div></section>';
+    }
+    return out;
+  }
+  function matchPick(side, id) {
+    var m = S.match;
+    if (!m || m.state !== "play" || m.flash || m.done.indexOf(id) > -1) return;
+    if (side === "L") speak(byId(id).say);
+    if (!m.sel || m.sel.side === side) { m.sel = { side: side, id: id }; render(); return; }
+    var first = m.sel; m.sel = null;
+    if (first.id === id) {
+      m.done.push(id);
+      if (m.done.length === m.items.length) settleMatch("done");
+      render();
+    } else {
+      m.miss++; m.flash = { a: first, b: { side: side, id: id } };
+      render();
+      setTimeout(function () { if (S.match === m) { m.flash = null; render(); } }, 600);
+    }
+  }
+
+  /* ---------- quiz ---------- */
+  function buildQ(w) {
+    var same = shuffle(WORDS.filter(function (x) { return x.cat === w.cat && x.id !== w.id; }));
+    var others = shuffle(WORDS.filter(function (x) { return x.cat !== w.cat; }));
+    var d = same.concat(others).filter(function (x) { return x.th !== w.th; }).slice(0, S.qn - 1);
+    return { w: w, opts: shuffle([w].concat(d)) };
+  }
+  function newQuiz() {
+    stopTimer();
+    S.quiz = { list: shuffle(pool(S.gcat)).slice(0, 10).map(buildQ), i: 0, score: 0, picked: null, finished: false, missed: [], pts: 0, bonus: 0, perfect: 0, isBest: false };
+    startTimer(TIME[S.time].q, quizTimeout);
+  }
+  function quizTimeout() {
+    var q = S.quiz;
+    if (!q || q.picked !== null || q.finished) return;
+    q.picked = -1; q.missed.push(q.list[q.i].w); render();
+  }
+  function quizPick(k) {
+    var q = S.quiz;
+    if (!q || q.picked !== null || q.finished) return;
+    var cur = q.list[q.i], f = frac();
+    stopTimer(); q.picked = k;
+    if (cur.opts[k].id === cur.w.id) {
+      var b = T.total ? Math.round(f * 5) : 0;
+      q.score++; q.bonus += b; q.pts += 10 + b; addPts(10 + b);
+    } else q.missed.push(cur.w);
+    speak(cur.w.say); render();
+    var fb = document.querySelector(".fb");
+    if (fb && fb.scrollIntoView) fb.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  function quizNext() {
+    var q = S.quiz;
+    if (!q || q.picked === null) return;
+    q.i++; q.picked = null;
+    if (q.i >= q.list.length) {
+      q.finished = true; stopTimer();
+      if (q.score === q.list.length) { q.perfect = 20; q.pts += 20; addPts(20); }
+      A.played.quiz++;
+      if (q.pts > A.best.quiz) { A.best.quiz = q.pts; q.isBest = true; }
+      saveAcc();
+    } else startTimer(TIME[S.time].q, quizTimeout);
+    render();
+  }
+  function viewQuiz() {
+    if (!S.quiz) newQuiz();
+    var q = S.quiz, n = q.list.length, tb = timerBits();
+    if (q.finished) {
+      var pct = q.score / n, s3 = pct >= 0.9 ? 3 : pct >= 0.6 ? 2 : 1;
+      var msg = pct >= 0.9 ? "ยอดเยี่ยม พร้อมใช้ศัพท์ในงานจริง" : pct >= 0.7 ? "ดีมาก ทบทวนอีกนิดก็เต็ม" : "ลองกลับไปเรียนศัพท์ แล้วเล่นใหม่อีกรอบ";
+      var missed = q.missed.length ? '<div class="missed"><h3>คำที่ยังพลาด</h3>' + q.missed.map(function (w) {
+        return '<div class="mrow"><div><b>' + esc(w.en) + "</b><span>" + esc(w.th) + '</span></div><button class="btn sm" data-act="sayword" data-id="' + w.id + '" aria-label="ฟังเสียง ' + esc(w.en) + '">' + I.spk + "</button></div>";
+      }).join("") + "</div>" : "";
+      return '<div class="playbar"><div class="playrow"><button class="iconbtn" data-act="back" aria-label="กลับ">' + I.back + '</button><div class="pt"><b>เกมเลือกคำตอบ</b><small>' + esc(catLabel(S.gcat)) + "</small></div></div></div>" +
+        '<section class="card sum" aria-label="สรุปผล">' + stars(s3) + "<strong>" + msg + '</strong><div class="pts">' + q.score + "<small> / " + n + '</small></div>' +
+        '<div class="break"><div><span>คะแนนจากคำตอบถูก</span><b>' + (q.pts - q.bonus - q.perfect) + "</b></div>" +
+        (q.bonus ? '<div><span>โบนัสความเร็ว</span><b>+' + q.bonus + "</b></div>" : "") +
+        (q.perfect ? '<div><span>ตอบถูกครบทุกข้อ</span><b>+' + q.perfect + "</b></div>" : "") +
+        '<div><span>ได้รับรอบนี้</span><b>' + q.pts + "</b></div></div>" +
+        '<p class="best">คะแนนสะสมรวม ' + A.points + (q.isBest ? " · สถิติใหม่ของรอบนี้" : " · สูงสุด " + A.best.quiz) + "</p>" + missed +
+        '<div class="actions"><button class="btn primary big" data-act="qnew">เล่นอีกรอบ</button><button class="btn big" data-act="back">กลับหน้าเกม</button></div></section>';
+    }
+    var cur = q.list[q.i], w = cur.w, answered = q.picked !== null;
+    var ok = answered && q.picked > -1 && cur.opts[q.picked].id === w.id;
+    var prompt = S.dir === "en"
+      ? '<div class="prompt"><span class="lbl">คำนี้แปลว่าอะไร?</span><p class="big" lang="en">' + esc(w.en) + '</p><div class="row"><button class="btn sm" data-act="say">' + I.spk + " ฟังเสียง</button></div></div>"
+      : '<div class="prompt"><span class="lbl">ความหมายนี้ตรงกับคำอังกฤษข้อไหน?</span><p class="bigth">' + esc(w.th) + "</p></div>";
+    var opts = cur.opts.map(function (o, k) {
+      var cls = "opt" + (S.dir === "th" ? " enopt" : "");
+      if (answered) { cls += " locked"; if (o.id === w.id) cls += " right"; else if (k === q.picked) cls += " wrong"; else cls += " dim"; }
+      return '<button class="' + cls + '" data-act="qpick" data-i="' + k + '"><span class="lt">' + LETTERS[k] + '</span><span class="ot">' + esc(S.dir === "en" ? o.th : o.en) + "</span></button>";
+    }).join("");
+    var fb = "";
+    if (answered) {
+      fb = '<div class="fb ' + (ok ? "ok" : "no") + '" role="status"><strong>' + (ok ? "ถูกต้อง" : q.picked === -1 ? "หมดเวลา" : "ยังไม่ถูก") + "</strong>" +
+        '<p class="fbw"><span class="fen">' + esc(w.en) + "</span> = " + esc(w.th) + '</p><p class="fbx">' + esc(w.ex) + "</p>" +
+        '<div class="row"><button class="btn primary" data-act="qnext">' + (q.i === n - 1 ? "ดูผลคะแนน" : "ข้อต่อไป") + '</button><button class="btn" data-act="sayword" data-id="' + w.id + '">' + I.spk + " ฟังอีกครั้ง</button></div></div>";
+    }
+    return '<div class="playbar"><div class="playrow"><button class="iconbtn" data-act="back" aria-label="ออกจากเกม">' + I.back + '</button><div class="pt"><b>ข้อ ' + (q.i + 1) + " / " + n + "</b><small>" + esc(catLabel(S.gcat)) + " · ได้ " + q.pts + " คะแนน</small></div>" + tb.pill + "</div>" + tb.bar + "</div>" +
+      '<section class="card" data-cat="' + w.cat + '">' + prompt + '<div class="opts">' + opts + "</div>" + fb + "</section>";
+  }
+
+  /* ---------- profile ---------- */
+  function viewMe() {
+    var lv = level(A.points), tot = WORDS.length;
+    var initial = (A.name || "?").trim().charAt(0).toUpperCase();
+    var prog = CATS.map(function (c) {
+      var n = pool(c.id).length, k = catKnown(c.id);
+      return '<div class="prow" data-cat="' + c.id + '"><span class="pn">' + esc(c.name) + '</span><span class="pc">' + k + " / " + n + '</span><span class="bar"><i style="width:' + (k / n * 100) + '%"></i></span></div>';
+    }).join("");
+    var all = Object.keys(accounts).map(function (id) { return accounts[id]; }).sort(function (a, b) { return b.points - a.points; });
+    var rank = all.length > 1 ? '<h3 class="sect">อันดับบนเครื่องนี้</h3><div class="rank">' + all.slice(0, 5).map(function (a, i) {
+      return '<div class="rk' + (a.id === A.id ? " me2" : "") + '"><span class="n">' + (i + 1) + "</span><span>" + esc(a.name) + '</span><span class="p">' + a.points + "</span></div>";
+    }).join("") + "</div>" : "";
+    if (A.cloud) rank = boardHtml();
+    return appbar() + '<h2 class="h2">คะแนนของฉัน</h2>' +
+      '<div class="card"><div class="me"><span class="avatar">' + esc(initial) + "</span><div><b>" + esc(A.name) + "</b><small>" + (A.email ? esc(A.email) : "โหมดไม่ล็อกอิน") + "</small></div></div>" +
+      '<div class="lvl"><div class="ln"><b>' + lv.name + "</b><span>" + A.points + (lv.next ? " / " + lv.next[0] : "") + ' คะแนน</span></div><span class="bar"><i style="width:' + (lv.pct * 100) + '%"></i></span>' +
+      '<span class="note">' + (lv.next ? "อีก " + (lv.next[0] - A.points) + " คะแนน จะเป็น " + lv.next[1] : "ถึงระดับสูงสุดแล้ว") + "</span></div></div>" +
+      '<div class="stats">' +
+      '<div class="stat"><b>' + A.points + "</b><span>คะแนนสะสม</span></div>" +
+      '<div class="stat"><b>' + catKnown("all") + "/" + tot + "</b><span>คำที่จำได้</span></div>" +
+      '<div class="stat"><b>' + (A.played.match + A.played.quiz) + "</b><span>เกมที่เล่นแล้ว</span></div>" +
+      '<div class="stat"><b>' + A.streak.n + "</b><span>วันที่เล่นต่อเนื่อง</span></div></div>" +
+      '<h3 class="sect">ความคืบหน้าแต่ละสาขา</h3><div class="card">' + prog + "</div>" + rank +
+      (A.id === "guest" ? "" : '<div class="card"><div class="field"><label for="rn">ชื่อที่ใช้แสดง</label><div class="row"><input id="rn" type="text" maxlength="24" value="' + esc(A.name) + '" style="flex:1;min-width:0"><button class="btn" data-act="rename">บันทึก</button></div></div><p class="err" id="rnerr" role="alert" hidden></p></div>') +
+      '<div class="card">' + (A.cloud
+        ? '<p class="note">คะแนนและความคืบหน้าซิงค์กับบัญชีอีเมลของคุณ เปิดบนเครื่องอื่นได้ <b id="sync"></b></p><button class="btn" data-act="sync">ซิงค์ตอนนี้</button>'
+        : '<p class="note">' + (CLOUD ? "โหมดลองเล่น คะแนนเก็บไว้ในเครื่องนี้เท่านั้น ออกจากระบบแล้วสมัครสมาชิกเพื่อซิงค์ข้ามเครื่อง" : "คะแนนและความคืบหน้าเก็บไว้ในเครื่องนี้ แยกตามอีเมล") + "</p>") +
+      '<button class="btn big" data-act="logout">ออกจากระบบ / เปลี่ยนบัญชี</button></div>';
+  }
+
+  /* ---------- leaderboard + teacher views ---------- */
+  function boardHtml() {
+    var h = '<h3 class="sect">อันดับผู้เล่น 20 คนแรก</h3>';
+    if (!LB.rows) return h + '<div class="card"><p class="note">' + (LB.state === "fail" ? "โหลดอันดับไม่สำเร็จ ลองใหม่เมื่อมีสัญญาณ" : "กำลังโหลดอันดับ...") + "</p></div>";
+    if (!LB.rows.length) return h + '<div class="card"><p class="note">ยังไม่มีใครมีคะแนน เล่นเกมเพื่อเป็นคนแรก</p></div>';
+    return h + '<div class="rank">' + LB.rows.map(function (r, i) {
+      return '<div class="rk' + (CS && r.uid === CS.uid ? " me2" : "") + '"><span class="n">' + (i + 1) + "</span><span>" + esc(r.name) + '</span><span class="p">' + r.points + "</span></div>";
+    }).join("") + "</div>";
+  }
+  function fmtTime(ms) {
+    if (!ms) return "-";
+    var d = new Date(ms);
+    return d.getDate() + "/" + (d.getMonth() + 1) + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+  function stuKnown(a, cat) {
+    var set = {}; (a.known || []).forEach(function (i) { set[i] = 1; });
+    return pool(cat).filter(function (w) { return set[w.id]; }).length;
+  }
+  function stuPlayed(a) { return ((a.played || {}).match || 0) + ((a.played || {}).quiz || 0); }
+  function studentList() {
+    var rows = (TS.rows || []).slice(), q = TS.q.trim().toLowerCase(), tot = WORDS.length;
+    if (q) rows = rows.filter(function (a) { return (a.name || "").toLowerCase().indexOf(q) > -1 || (a.email || "").toLowerCase().indexOf(q) > -1; });
+    rows.sort(function (x, y) {
+      if (TS.sort === "name") return (x.name || "") < (y.name || "") ? -1 : 1;
+      if (TS.sort === "recent") return (y.updated || 0) - (x.updated || 0);
+      return (y.points || 0) - (x.points || 0);
+    });
+    if (!rows.length) return '<p class="note">ไม่พบนักเรียน</p>';
+    return rows.map(function (a) {
+      var k = stuKnown(a, "all");
+      var chips = CATS.map(function (c) { return '<span class="mini" data-cat="' + c.id + '"><i></i>' + c.code + " " + stuKnown(a, c.id) + "/" + pool(c.id).length + "</span>"; }).join("");
+      return '<div class="srow"><div class="shead"><div><b>' + esc(a.name || "-") + "</b><small>" + esc(a.email || "") + '</small></div><span class="spts">' + (a.points || 0) + '</span></div>' +
+        '<span class="bar"><i style="width:' + (tot ? k / tot * 100 : 0) + '%"></i></span><div class="chipset">' + chips + "</div>" +
+        '<small class="smeta">จำได้ ' + k + " / " + tot + " · เล่น " + stuPlayed(a) + " เกม · ต่อเนื่อง " + ((a.streak || {}).n || 0) + " วัน · ใช้ล่าสุด " + fmtTime(a.updated) + "</small></div>";
+    }).join("");
+  }
+  function viewStudents() {
+    if (TS.state === "fail") return '<div class="card"><p class="err">โหลดข้อมูลนักเรียนไม่สำเร็จ ตรวจสอบสัญญาณและสิทธิ์ครู</p><button class="btn" data-act="tload">ลองใหม่</button></div>';
+    if (!TS.rows) return '<div class="card"><p class="note">กำลังโหลดข้อมูลนักเรียน...</p></div>';
+    var rows = TS.rows, today = fmtDate(new Date());
+    var act = rows.filter(function (a) { return (a.streak || {}).last === today; }).length;
+    var avg = rows.length ? Math.round(rows.reduce(function (t, a) { return t + (a.points || 0); }, 0) / rows.length) : 0;
+    function sg(v, t) { return '<button data-act="tsort" data-v="' + v + '" aria-pressed="' + (TS.sort === v) + '">' + t + "</button>"; }
+    return '<div class="stats"><div class="stat"><b>' + rows.length + "</b><span>นักเรียนทั้งหมด</span></div>" +
+      '<div class="stat"><b>' + act + "</b><span>เล่นวันนี้</span></div></div>" +
+      '<p class="note">คะแนนเฉลี่ย ' + avg + " คะแนนต่อคน</p>" +
+      '<input id="tq" type="search" placeholder="ค้นหาชื่อหรืออีเมล" value="' + esc(TS.q) + '" aria-label="ค้นหานักเรียน">' +
+      '<div class="setrow"><div class="seg" role="group">' + sg("points", "คะแนน") + sg("name", "ชื่อ") + sg("recent", "ล่าสุด") + '</div><div class="row"><button class="btn sm" data-act="tload">โหลดใหม่</button><button class="btn sm" data-act="tcsv">ดาวน์โหลด CSV</button></div></div>' +
+      '<div class="slist" id="slist">' + studentList() + "</div>";
+  }
+  function wordList() {
+    var q = TS.wq.trim().toLowerCase();
+    var ws = pool(TS.wcat).filter(function (w) { return !q || w.en.toLowerCase().indexOf(q) > -1 || w.th.toLowerCase().indexOf(q) > -1; });
+    if (!ws.length) return '<p class="note">ไม่พบคำศัพท์</p>';
+    return ws.map(function (w) {
+      return '<div class="wrow" data-cat="' + w.cat + '"><span class="wc">' + w.code + "</span><span><b>" + esc(w.en) + "</b><small>" + esc(w.th) + '</small></span><button class="btn sm" data-act="wedit" data-id="' + esc(w.id) + '">แก้ไข</button></div>';
+    }).join("");
+  }
+  function wordForm() {
+    var e = TS.edit, isNew = !e.id;
+    var opts = CATS.map(function (c) { return '<option value="' + c.id + '"' + (e.cat === c.id ? " selected" : "") + ">" + esc(c.name) + "</option>"; }).join("");
+    function f(id, label, val, ph) { return '<div class="field"><label for="wf-' + id + '">' + label + '</label><input id="wf-' + id + '" type="text" maxlength="200" value="' + esc(val || "") + '" placeholder="' + esc(ph || "") + '"></div>'; }
+    return '<div class="subbar"><button class="iconbtn" data-act="wcancel" aria-label="ยกเลิก">' + I.back + '</button><div class="st"><b>' + (isNew ? "เพิ่มคำศัพท์ใหม่" : "แก้ไขคำศัพท์") + "</b></div></div>" +
+      '<div class="card"><div class="field"><label for="wf-cat">สาขาช่าง</label><select id="wf-cat">' + opts + "</select></div>" +
+      f("en", "คำภาษาอังกฤษ", e.en, "เช่น Lathe") + f("th", "ความหมายภาษาไทย", e.th, "เช่น เครื่องกลึง") + f("rd", "คำอ่านภาษาไทย", e.rd, "เช่น เลธ") +
+      f("ex", "ประโยคตัวอย่างภาษาอังกฤษ (ไม่ใส่ก็ได้)", e.ex, "") + f("exth", "คำแปลประโยค (ไม่ใส่ก็ได้)", e.exth, "") +
+      f("say", "คำที่ใช้อ่านออกเสียง (ไม่ใส่ก็ได้ เช่น ตัวย่อ P L C)", e.say, "") +
+      (TS.err ? '<p class="err" role="alert">' + esc(TS.err) + "</p>" : "") +
+      '<button class="btn primary big" data-act="wsave"' + (TS.busy ? " disabled" : "") + ">" + (TS.busy ? "กำลังบันทึก..." : "บันทึก") + "</button>" +
+      (isNew ? "" : '<button class="btn big" data-act="wdel"' + (TS.busy ? " disabled" : "") + ">" + (TS.del === e.id ? "กดอีกครั้งเพื่อยืนยันการลบ" : "ลบคำนี้") + "</button>") + "</div>";
+  }
+  function viewWordsAdmin() {
+    if (dbWords === 0) {
+      return '<div class="card"><b>ฐานข้อมูลคำศัพท์ยังว่าง</b><p class="note">ตอนนี้แอปใช้คำศัพท์ชุดเริ่มต้นที่ติดมากับแอป กดปุ่มด้านล่างเพื่อนำเข้า ' + bundled().length + " คำสู่ฐานข้อมูล หลังจากนั้นจึงแก้ไขและเพิ่มคำได้</p>" +
+        (TS.err ? '<p class="err" role="alert">' + esc(TS.err) + "</p>" : "") + '<button class="btn primary" data-act="wseed"' + (TS.busy ? " disabled" : "") + ">" + (TS.busy ? "กำลังนำเข้า..." : "นำเข้าคำศัพท์เริ่มต้น") + "</button></div>";
+    }
+    if (TS.edit) return wordForm();
+    var chips = '<button class="chip" data-act="wcat" data-c="all" aria-pressed="' + (TS.wcat === "all") + '">ทั้งหมด ' + WORDS.length + "</button>" +
+      CATS.map(function (c) { return '<button class="chip" data-cat="' + c.id + '" data-act="wcat" data-c="' + c.id + '" aria-pressed="' + (TS.wcat === c.id) + '"><i></i>' + esc(c.name) + "</button>"; }).join("");
+    return '<button class="btn primary big" data-act="wadd">เพิ่มคำศัพท์ใหม่</button>' +
+      '<div class="scroller">' + chips + "</div>" +
+      '<input id="wq" type="search" placeholder="ค้นหาคำศัพท์" value="' + esc(TS.wq) + '" aria-label="ค้นหาคำศัพท์">' +
+      '<div class="slist" id="wlist">' + wordList() + "</div>";
+  }
+  function viewTeacher() {
+    var tabs = '<div class="seg" role="group"><button data-act="ttab" data-v="students" aria-pressed="' + (TS.tab === "students") + '">นักเรียน</button><button data-act="ttab" data-v="words" aria-pressed="' + (TS.tab === "words") + '">คำศัพท์</button></div>';
+    return appbar() + '<h2 class="h2">หน้าครู</h2>' + tabs + (TS.tab === "students" ? viewStudents() : viewWordsAdmin());
+  }
+  function downloadCsv() {
+    var q = function (v) { v = String(v == null ? "" : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+    var rows = [["ชื่อ", "อีเมล", "คะแนน", "คำที่จำได้", "เกมที่เล่น", "วันต่อเนื่อง", "ใช้ล่าสุด"].concat(CATS.map(function (c) { return c.name; }))];
+    (TS.rows || []).forEach(function (a) {
+      rows.push([a.name, a.email, a.points || 0, stuKnown(a, "all"), stuPlayed(a), (a.streak || {}).n || 0, a.updated ? new Date(a.updated).toISOString() : ""].concat(CATS.map(function (c) { return stuKnown(a, c.id); })));
+    });
+    var csv = "﻿" + rows.map(function (r) { return r.map(q).join(","); }).join("\r\n");
+    try {
+      var url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+      var l = document.createElement("a"); l.href = url; l.download = "trade-words-students.csv";
+      document.body.appendChild(l); l.click(); l.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+    } catch (e) { toast("ดาวน์โหลดไม่ได้ในหน้านี้"); }
+  }
+  function readWordForm() {
+    var g = function (id) { return ($("#wf-" + id).value || "").trim().replace(/\s+/g, " "); };
+    return { cat: $("#wf-cat").value, en: g("en"), th: g("th"), rd: g("rd"), ex: g("ex"), exth: g("exth"), say: g("say") };
+  }
+  function saveWordForm() {
+    var v = readWordForm(), e = TS.edit;
+    Object.keys(v).forEach(function (k) { e[k] = v[k]; });
+    if (!catOf(v.cat) || !v.en || !v.th || !v.rd) { TS.err = "กรุณากรอกสาขา คำอังกฤษ ความหมาย และคำอ่านให้ครบ"; render(); return; }
+    var maxOrder = -1;
+    WORDS.forEach(function (w) { if (w.cat === v.cat && w.order > maxOrder && w.id !== e.id) maxOrder = w.order; });
+    var keepOrder = e.id && e.origCat === v.cat;
+    var w = { id: e.id || (v.cat + "-" + Date.now().toString(36)), cat: v.cat, order: keepOrder ? e.order : maxOrder + 1,
+              en: v.en, th: v.th, rd: v.rd, ex: v.ex, exth: v.exth, say: v.say };
+    wordOps(saveWord(w), "บันทึกแล้ว");
+  }
+
+  /* ---------- navigation + render ---------- */
+  function go(screen) {
+    if (screen !== "match" && screen !== "quiz") stopTimer();
+    S.screen = screen; render(); window.scrollTo(0, 0);
+    if (screen === "me") loadBoard();
+    if (screen === "teacher" && !TS.rows && TS.state !== "load") loadStudents();
+  }
+  function back() {
+    if (S.screen === "study") go("learn");
+    else if (S.screen === "match") { settleMatch("quit"); S.match = null; go("games"); }
+    else if (S.screen === "quiz") { stopTimer(); S.quiz = null; go("games"); }
+  }
+  function resetPw() {
+    var em = ($("#em").value || "").trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { lmsg("กรอกอีเมลที่สมัครไว้ในช่องอีเมลก่อน แล้วกดลืมรหัสผ่านอีกครั้ง"); return; }
+    cfetch("https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=" + CLOUD.apiKey, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ requestType: "PASSWORD_RESET", email: em })
+    }).then(function () { lmsg("ส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่อีเมลแล้ว ตรวจสอบกล่องจดหมายและจดหมายขยะ", true); },
+            function (err) { lmsg(cerr(err)); });
+  }
+  function renameMe() {
+    var v = ($("#rn").value || "").trim().replace(/\s+/g, " "), er = $("#rnerr");
+    var m = checkName(v);
+    if (m) { er.textContent = m; er.hidden = false; return; }
+    A.name = v; A.auto = false; saveAcc(); toast("เปลี่ยนชื่อแล้ว"); render();
+  }
+  function render() {
+    var s = S.screen, html = "";
+    if (s === "login") html = viewLogin();
+    else if (s === "learn") html = viewLearnHome();
+    else if (s === "study") html = viewStudy();
+    else if (s === "games") html = viewGames();
+    else if (s === "match") html = viewMatch();
+    else if (s === "quiz") html = viewQuiz();
+    else if (s === "teacher" && ADMIN) html = viewTeacher();
+    else html = viewMe();
+    $("#root").innerHTML = html;
+    renderNav();
+    drawTimer();
+    paintSync();
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-act]");
+    if (!t) return;
+    var d = t.dataset, cur = S.screen === "study" ? pool(S.cat)[S.idx] : null;
+    switch (d.act) {
+      case "nav": go(d.s); break;
+      case "back": back(); break;
+      case "open": S.cat = d.c; S.idx = 0; S.reveal = false; go("study"); break;
+      case "say": speak(S.screen === "quiz" ? S.quiz.list[S.quiz.i].w.say : cur.say); break;
+      case "slow": speak(cur.say, 0.55); break;
+      case "sayex": speak(cur.ex, 0.9); break;
+      case "sayword": speak(byId(d.id).say); break;
+      case "prev": learnMove(-1); break;
+      case "next": learnMove(1); break;
+      case "known": toggleKnown(cur); break;
+      case "reveal": S.reveal = true; render(); break;
+      case "jump":
+        S.idx = +d.i; S.reveal = false; render(); speak(pool(S.cat)[S.idx].say);
+        var card = document.querySelector(".card");
+        if (card && card.scrollIntoView) card.scrollIntoView({ block: "start", behavior: "smooth" });
+        break;
+      case "gcat": S.gcat = d.c; render(); break;
+      case "time": S.time = d.v; saveCfg(); render(); break;
+      case "qn": S.qn = +d.v; saveCfg(); render(); break;
+      case "qdir": S.dir = d.v; saveCfg(); render(); break;
+      case "play":
+        if (d.g === "match") { newMatch(); go("match"); } else { newQuiz(); go("quiz"); }
+        break;
+      case "mpick": matchPick(d.side, d.id); break;
+      case "mnew": newMatch(); render(); window.scrollTo(0, 0); break;
+      case "qpick": quizPick(+d.i); break;
+      case "qnext": quizNext(); break;
+      case "qnew": newQuiz(); render(); window.scrollTo(0, 0); break;
+      case "guest": doLogin("guest", "แขก"); break;
+      case "signup": tryLogin(true); break;
+      case "reset": resetPw(); break;
+      case "sync": syncDown(); toast("กำลังซิงค์..."); break;
+      case "rename": renameMe(); break;
+      case "ttab": TS.tab = d.v; TS.edit = null; TS.err = ""; render(); break;
+      case "tsort": TS.sort = d.v; render(); break;
+      case "tload": loadStudents(); render(); break;
+      case "tcsv": downloadCsv(); break;
+      case "wcat": TS.wcat = d.c; render(); break;
+      case "wadd": TS.edit = { id: "", cat: TS.wcat === "all" ? "mech" : TS.wcat, order: 0, en: "", th: "", rd: "", ex: "", exth: "", say: "" }; TS.err = ""; TS.del = null; render(); break;
+      case "wedit":
+        var ww = byId(d.id);
+        if (ww) { TS.edit = { id: ww.id, origCat: ww.cat, cat: ww.cat, order: ww.order, en: ww.en, th: ww.th, rd: ww.rd, ex: ww.ex, exth: ww.exth, say: ww.sayRaw }; TS.err = ""; TS.del = null; render(); }
+        break;
+      case "wcancel": TS.edit = null; TS.err = ""; TS.del = null; render(); break;
+      case "wsave": saveWordForm(); break;
+      case "wdel":
+        if (TS.del === TS.edit.id) wordOps(deleteWord(TS.edit.id), "ลบแล้ว"); else { TS.del = TS.edit.id; render(); }
+        break;
+      case "wseed": wordOps(seedWords(), "นำเข้าแล้ว"); break;
+      case "pickacct": doLogin(d.id, ""); break;
+      case "logout": logout(); break;
+    }
+  });
+  function readLogin() {
+    var em = ($("#em").value || "").trim().toLowerCase(), nm = ($("#nm").value || "").trim().replace(/\s+/g, " ");
+    var pw = $("#pw") ? $("#pw").value : "";
+    return { em: em, nm: nm, pw: pw };
+  }
+  function tryLogin(create) {
+    var v = readLogin();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.em)) { lmsg("กรุณากรอกอีเมลให้ถูกต้อง เช่น name@example.com"); return; }
+    if (v.nm) { var ne = checkName(v.nm); if (ne) { lmsg(ne); return; } }
+    if (!CLOUD) { lmsg(""); doLogin(v.em, v.nm); return; }
+    if (v.pw.length < 6) { lmsg("รหัสผ่านต้องยาวอย่างน้อย 6 ตัวอักษร"); return; }
+    lmsg("กำลังเชื่อมต่อ...", true);
+    var btns = document.querySelectorAll ? document.querySelectorAll("#lf button") : [];
+    Array.prototype.forEach.call(btns, function (b) { b.disabled = true; });
+    cloudEnter(v.em, v.pw, v.nm, create).catch(function (err) {
+      Array.prototype.forEach.call(btns, function (b) { b.disabled = false; });
+      lmsg(cerr(err));
+    });
+  }
+  document.addEventListener("submit", function (e) {
+    if (!e.target || e.target.id !== "lf") return;
+    e.preventDefault();
+    tryLogin(false);
+  });
+  document.addEventListener("input", function (e) {
+    var id = e.target && e.target.id;
+    if (id === "tq") { TS.q = e.target.value; var l1 = $("#slist"); if (l1) l1.innerHTML = studentList(); }
+    else if (id === "wq") { TS.wq = e.target.value; var l2 = $("#wlist"); if (l2) l2.innerHTML = wordList(); }
+  });
+  document.addEventListener("change", function (e) {
+    if (e.target && e.target.id === "hide") { S.hide = e.target.checked; S.reveal = false; render(); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (S.screen !== "study" || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.key === "ArrowRight") learnMove(1); else if (e.key === "ArrowLeft") learnMove(-1);
+  });
+
+  var curId = store.get("current", "");
+  if (curId && accounts[curId]) {
+    A = accounts[curId]; S.screen = "learn";
+    if (badName(A.name)) { A.name = safeName(""); store.set("accounts", accounts); }
+    if (A.cloud && (!CLOUD || !CS || CS.email !== A.id)) { A.cloud = false; }
+  }
+  render();
+  if (A && A.cloud) { syncDown(); checkAdmin(); }
+  loadWords();
+  window.addEventListener("online", function () { if (A && A.cloud) { sync.dirty = true; syncDown(); } });
+})();
+
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+}
+</script>
+</body>
+</html>
